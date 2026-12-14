@@ -150,6 +150,8 @@
             .no-print { display: none !important; }
         }
     </style>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-amber-200 selection:text-slate-900">
 
@@ -490,28 +492,26 @@
                 const fav = document.getElementById('dynamic-favicon');
                 if (fav) fav.href = iconPng;
 
-                const appleIcon = document.createElement('link');
-                appleIcon.rel = 'apple-touch-icon';
-                appleIcon.href = iconPng;
-                document.head.appendChild(appleIcon);
+                // Ensure static manifest/apple icon links exist (for PWA install)
+                if (!document.querySelector('link[rel="manifest"]')) {
+                    const manifestLink = document.createElement('link');
+                    manifestLink.rel = 'manifest';
+                    manifestLink.href = 'manifest.json';
+                    document.head.appendChild(manifestLink);
+                }
+                if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+                    const appleIcon = document.createElement('link');
+                    appleIcon.rel = 'apple-touch-icon';
+                    appleIcon.href = 'apple-touch-icon.png';
+                    document.head.appendChild(appleIcon);
+                }
 
-                const manifestObj = {
-                    name: 'SRIEETHULASIMEDIA Studio ERP',
-                    short_name: 'SRIEETHULASI',
-                    start_url: '.',
-                    display: 'standalone',
-                    background_color: '#050816',
-                    theme_color: '#050816',
-                    icons: [
-                        { src: iconPng, sizes: '256x256', type: 'image/png' },
-                        { src: generateStudioAppIconDataURL(512), sizes: '512x512', type: 'image/png' }
-                    ]
-                };
-                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-                const manifestLink = document.createElement('link');
-                manifestLink.rel = 'manifest';
-                manifestLink.href = URL.createObjectURL(manifestBlob);
-                document.head.appendChild(manifestLink);
+                // Register service worker for installable PWA (mobile & desktop)
+                if ('serviceWorker' in navigator) {
+                    window.addEventListener('load', function() {
+                        navigator.serviceWorker.register('./sw.js').catch(function() {});
+                    });
+                }
             } catch (e) {}
         }
 
