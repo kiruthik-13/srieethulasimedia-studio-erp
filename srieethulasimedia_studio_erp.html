@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="SRIEETHULASIMEDIA">
     <title>SRIEETHULASIMEDIA - Studio ERP & Billing Software</title>
-    <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050816'/%3E%3Ccircle cx='64' cy='58' r='36' fill='%23f59e0b'/%3E%3Crect x='42' y='46' width='44' height='26' rx='6' fill='%230f172a'/%3E%3Ccircle cx='64' cy='59' r='9' fill='%23fde047'/%3E%3Ctext x='64' y='112' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='14' fill='%23fde68a'%3ESTM STUDIO%3C/text%3E%3C/svg%3E">
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -149,11 +149,103 @@
             }
             .no-print { display: none !important; }
         }
+
+        /* Opening Splash / Loading Animation */
+        #app-splash {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 40%, #1e1b4b 0%, #050816 60%, #02040a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #app-splash.hide-splash {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-logo-wrap {
+            position: relative;
+            width: min(78vw, 520px);
+            max-width: 520px;
+            animation: splashPulse 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(245, 158, 11, 0.35)) drop-shadow(0 12px 30px rgba(0,0,0,0.6));
+        }
+        .splash-logo-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+        .splash-glow {
+            position: absolute;
+            inset: -10%;
+            background: radial-gradient(circle at 50% 50%, rgba(245,158,11,0.25) 0%, rgba(245,158,11,0.0) 70%);
+            filter: blur(10px);
+            animation: glowBreath 2.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes splashPulse {
+            0% { transform: scale(0.96); opacity: 0.92; }
+            50% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(0.96); opacity: 0.92; }
+        }
+        @keyframes glowBreath {
+            0% { opacity: 0.4; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.4; transform: scale(0.95); }
+        }
+        .splash-loader {
+            margin-top: 28px;
+            width: min(260px, 70vw);
+            height: 4px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+        .splash-loader-bar {
+            position: absolute;
+            left: -40%;
+            top: 0;
+            height: 100%;
+            width: 40%;
+            background: linear-gradient(90deg, transparent, #f59e0b, #fde68a, transparent);
+            border-radius: 999px;
+            animation: splashLoad 1.2s ease-in-out infinite;
+        }
+        @keyframes splashLoad {
+            0% { left: -40%; }
+            100% { left: 110%; }
+        }
+        .splash-text {
+            margin-top: 16px;
+            color: #fde68a;
+            font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
     </style>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-amber-200 selection:text-slate-900">
+    <!-- Opening Splash / Loading Screen -->
+    <div id="app-splash" aria-label="Loading SRIEETHULASIMEDIA">
+        <div class="splash-logo-wrap">
+            <div class="splash-glow"></div>
+            <img src="logo.png" alt="SRIEETHULASIMEDIA Logo">
+        </div>
+        <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+        <div class="splash-text">Loading Studio ERP...</div>
+    </div>
+
 
     <!-- 3D Visual Background Canvas (Camera, Lens, Filter, Tripod, Gimbal, Drone, Film Reel) -->
     <div id="three-bg-container" class="fixed inset-0 pointer-events-none z-0 opacity-35"></div>
@@ -421,13 +513,14 @@
 
         // ==================== DESKTOP APP ICON & SHORTCUT CREATOR ====================
         function generateStudioAppIconDataURL(size = 256) {
+            // Returns a promise-resolved data URL based on the official logo.png
             const canvas = document.createElement('canvas');
             canvas.width = size;
             canvas.height = size;
             const ctx = canvas.getContext('2d');
-            const r = size * 0.22;
 
-            // Rounded Dark Galaxy Square Background
+            // Rounded dark background
+            const r = size * 0.18;
             ctx.beginPath();
             ctx.moveTo(r, 0);
             ctx.lineTo(size - r, 0);
@@ -439,58 +532,32 @@
             ctx.lineTo(0, r);
             ctx.quadraticCurveTo(0, 0, r, 0);
             ctx.closePath();
-
-            const bgGrad = ctx.createRadialGradient(size * 0.5, size * 0.45, size * 0.05, size * 0.5, size * 0.5, size * 0.75);
-            bgGrad.addColorStop(0, '#1e1b4b');
-            bgGrad.addColorStop(1, '#050816');
-            ctx.fillStyle = bgGrad;
+            ctx.fillStyle = '#050816';
             ctx.fill();
 
-            // Golden Border
-            ctx.lineWidth = size * 0.03;
-            ctx.strokeStyle = '#f59e0b';
-            ctx.stroke();
-
-            // Evening Golden Sun
-            const sunGrad = ctx.createLinearGradient(0, size * 0.15, 0, size * 0.65);
-            sunGrad.addColorStop(0, '#fef08a');
-            sunGrad.addColorStop(0.5, '#f59e0b');
-            sunGrad.addColorStop(1, '#ea580c');
-            ctx.fillStyle = sunGrad;
-            ctx.beginPath();
-            ctx.arc(size * 0.5, size * 0.43, size * 0.25, 0, Math.PI * 2);
-            ctx.fill();
-
-            // DSLR Camera Silhouette in Center
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(size * 0.31, size * 0.36, size * 0.38, size * 0.21);
-            ctx.fillRect(size * 0.42, size * 0.31, size * 0.16, size * 0.06);
-            ctx.fillStyle = '#fde047';
-            ctx.beginPath();
-            ctx.arc(size * 0.5, size * 0.465, size * 0.075, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.arc(size * 0.5, size * 0.465, size * 0.042, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Brand Text at Bottom
-            ctx.fillStyle = '#fde68a';
-            ctx.font = `900 ${Math.round(size * 0.095)}px sans-serif`;
-            ctx.textAlign = 'center';
-            ctx.fillText('SRIEETHULASI', size * 0.5, size * 0.78);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = `800 ${Math.round(size * 0.07)}px sans-serif`;
-            ctx.fillText('MEDIA ERP', size * 0.5, size * 0.89);
-
-            return canvas.toDataURL('image/png');
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = function() {
+                    const pad = size * 0.06;
+                    const availW = size - pad * 2;
+                    const availH = size - pad * 2;
+                    const scale = Math.min(availW / img.width, availH / img.height);
+                    const nw = img.width * scale;
+                    const nh = img.height * scale;
+                    const x = (size - nw) / 2;
+                    const y = (size - nh) / 2;
+                    ctx.drawImage(img, x, y, nw, nh);
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.onerror = function() { resolve(canvas.toDataURL('image/png')); };
+                img.src = 'logo.png';
+            });
         }
 
         function initAppIconAndManifest() {
             try {
-                const iconPng = generateStudioAppIconDataURL(256);
                 const fav = document.getElementById('dynamic-favicon');
-                if (fav) fav.href = iconPng;
+                if (fav) fav.href = 'logo.png';
 
                 // Ensure static manifest/apple icon links exist (for PWA install)
                 if (!document.querySelector('link[rel="manifest"]')) {
@@ -517,7 +584,7 @@
 
         window.openDesktopAppIconGuide = function() {
             playShutterSound();
-            const iconPreview = generateStudioAppIconDataURL(128);
+            const iconPreview = 'logo.png';
             showModal('Desktop App Icon & Shortcut உருவாக்கும் முறை', `
                 <div class="space-y-4">
                     <div class="flex items-center gap-4 bg-slate-900 text-white p-4 rounded-2xl border-2 border-amber-400">
@@ -554,9 +621,9 @@
             `);
         };
 
-        window.downloadStudioPngIcon = function() {
+        window.downloadStudioPngIcon = async function() {
             playShutterSound();
-            const dataUrl = generateStudioAppIconDataURL(256);
+            const dataUrl = await generateStudioAppIconDataURL(256);
             const a = document.createElement('a');
             a.href = dataUrl;
             a.download = 'SRIEETHULASIMEDIA_Logo_Icon.png';
@@ -566,10 +633,10 @@
             showToast('Studio PNG Icon Downloaded!', 'success');
         };
 
-        window.downloadStudioIcoFile = function() {
+        window.downloadStudioIcoFile = async function() {
             playShutterSound();
             // Generate valid Windows .ICO container wrapping a 128x128 PNG image
-            const pngDataUrl = generateStudioAppIconDataURL(128);
+            const pngDataUrl = await generateStudioAppIconDataURL(128);
             const base64 = pngDataUrl.split(',')[1];
             const binaryStr = atob(base64);
             const pngBytes = new Uint8Array(binaryStr.length);
@@ -609,76 +676,12 @@
             showToast('Windows Desktop .ICO Icon Downloaded!', 'success');
         };
 
-        // ==================== CUSTOM PHOTOGRAPHY & VIDEOGRAPHY SVG LOGO ====================
+        // ==================== BRAND LOGO (User Provided) ====================
         function getStudioEmblemSvg(isPrint = false) {
-            const subColor = isPrint ? '#b45309' : '#fde68a';
-            const sizeClass = isPrint ? 'w-60 h-auto mx-auto' : 'w-80 sm:w-96 md:w-[460px] h-auto mx-auto';
-            if (appState.logoVariant === 'horizontal') {
-                return `
-                <svg viewBox="0 0 440 112" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="goldSunH" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#fef08a"/>
-                            <stop offset="50%" stop-color="#f59e0b"/>
-                            <stop offset="100%" stop-color="#ea580c"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Evening Sun Circle -->
-                    <circle cx="62" cy="56" r="40" fill="url(#goldSunH)"/>
-                    <!-- Photographer Shooting with Big Telephoto Lens -->
-                    <circle cx="43" cy="40" r="8.5" fill="#0f172a"/>
-                    <path d="M28 88 Q36 53 50 56 L55 88 Z" fill="#0f172a"/>
-                    <path d="M47 56 L62 50 L62 58 L47 64 Z" fill="#0f172a"/>
-                    <!-- DSLR Camera Body + Long Telephoto Lens + Glass Element -->
-                    <rect x="52" y="38" width="22" height="14" rx="3" fill="#0f172a"/>
-                    <rect x="57" y="34" width="10" height="5" rx="1.5" fill="#0f172a"/>
-                    <rect x="74" y="39" width="24" height="12" rx="2" fill="#0f172a"/>
-                    <ellipse cx="98" cy="45" rx="3" ry="6" fill="#38bdf8"/>
-                    <!-- Tripod Stand -->
-                    <path d="M62 88 L73 52 L84 88 M73 52 L73 90" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
-                    <!-- Stylish Static Tamil Typography (No Photography & Videography text) -->
-                    <text x="115" y="56" class="${isPrint ? '' : 'tamil-stylish-static'}" font-family="'Baloo Thambi 2', 'Tiro Tamil', 'Noto Sans Tamil', sans-serif" font-weight="800" font-size="25" letter-spacing="2.4" fill="${isPrint ? '#92400e' : 'url(#goldSunH)'}" stroke="${isPrint ? '#0f172a' : '#78350f'}" stroke-width="0.6">ஸ்ரீ  துளசி  மீடியா</text>
-                    <text x="118" y="82" font-family="'Inter', sans-serif" font-weight="900" font-size="11.5" letter-spacing="6" fill="${subColor}">- STUDIO -</text>
-                    <!-- Heavy Duty Tripod Supporting the Camera & Lens -->
-                    <path d="M62 88 L73 52 L84 88 M73 52 L73 90" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
-                    <!-- Clean Bold Tamil Typography -->
-                    <text x="115" y="58" class="${isPrint ? '' : 'tamil-stylish-static'}" font-family="'Noto Sans Tamil', sans-serif" font-weight="900" font-size="27" letter-spacing="1.5" fill="${isPrint ? '#0f172a' : '#fde047'}">ஸ்ரீ துளசி மீடியா</text>
-                    <text x="118" y="83" font-family="'Inter', sans-serif" font-weight="900" font-size="11.5" letter-spacing="6" fill="${subColor}">- STUDIO -</text>
-                </svg>`;
-            }
-            return `
-            <svg viewBox="0 0 380 170" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="eveningSun" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#fef08a"/>
-                        <stop offset="50%" stop-color="#f59e0b"/>
-                        <stop offset="100%" stop-color="#ea580c"/>
-                    </linearGradient>
-                </defs>
-                <!-- Golden Evening Sun -->
-                <circle cx="190" cy="58" r="48" fill="url(#eveningSun)"/>
-                <!-- Ground Horizon -->
-                <path d="M105 102 Q190 93 275 102" stroke="${isPrint ? '#0f172a' : '#fde68a'}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-
-                <!-- Photographer Looking Through Viewfinder & Holding Big DSLR Telephoto Lens -->
-                <circle cx="156" cy="43" r="9" fill="#0f172a"/>
-                <path d="M148 37 L166 37 L162 33 L150 33 Z" fill="#0f172a"/>
-                <path d="M140 99 Q148 56 164 58 L168 99 Z" fill="#0f172a"/>
-                <path d="M158 58 L175 51 L196 52 L196 58 L173 62 Z" fill="#0f172a"/>
-                <!-- DSLR Camera Body at Eye Level -->
-                <rect x="166" y="39" width="23" height="15" rx="3" fill="#0f172a"/>
-                <rect x="171" y="34" width="11" height="6" rx="1.5" fill="#0f172a"/>
-                <!-- Big Telephoto Camera Lens & Front Glass Reflection -->
-                <rect x="189" y="40" width="32" height="13" rx="2.5" fill="#0f172a"/>
-                <rect x="216" y="38" width="7" height="17" rx="1.5" fill="#0f172a"/>
-                <ellipse cx="224" cy="46.5" rx="3" ry="7.5" fill="#38bdf8"/>
-                <!-- Heavy Duty Tripod Supporting the Camera & Lens -->
-                <path d="M174 100 L188 54 L203 100 M188 54 L188 101" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
-
-                <!-- Clean, Large, Bold & Crystal-Clear Tamil Typography (No Cut/Stroke Artifacts) -->
-                <text x="190" y="138" text-anchor="middle" class="${isPrint ? '' : 'tamil-stylish-static'}" font-family="'Noto Sans Tamil', sans-serif" font-weight="900" font-size="31" letter-spacing="1.5" fill="${isPrint ? '#0f172a' : '#fde047'}">ஸ்ரீ துளசி மீடியா</text>
-                <text x="190" y="160" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="900" font-size="11.5" letter-spacing="6" fill="${subColor}">- STUDIO -</text>
-            </svg>`;
+            const sizeStyle = isPrint
+                ? 'width:240px; max-width:100%; height:auto; display:block; margin:0 auto;'
+                : 'width:min(86vw, 520px); max-width:520px; height:auto; display:block; margin:0 auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45));';
+            return `<img src="logo.png" alt="SRIEETHULASIMEDIA Logo" style="${sizeStyle}">`;
         }
 
         // ==================== RENDER CENTERED GALAXY HEADER ====================
@@ -718,9 +721,6 @@
                             </button>
                             <button onclick="document.getElementById('restore-file-input').click()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-upload"></i> Restore
-                            </button>
-                            <button onclick="switchLogoVariant()" class="px-3 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 font-extrabold text-xs border border-amber-400/50 flex items-center gap-1.5 transition">
-                                <i class="fa-solid fa-repeat"></i> Switch Logo
                             </button>
                             <button onclick="downloadStandaloneSoftware()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg flex items-center gap-1.5 transition">
                                 <i class="fa-solid fa-download"></i> App File
@@ -830,12 +830,6 @@
             showToast(`Active Financial Year switched to ${yr}`, 'success');
         };
 
-        window.switchLogoVariant = function() {
-            playShutterSound();
-            appState.logoVariant = appState.logoVariant === 'sun' ? 'horizontal' : 'sun';
-            saveStateToStorage();
-            renderStudioBrandHeader();
-        };
 
         window.triggerShowcaseUpload = function(slotIdx) {
             activeShowcaseSlot = slotIdx;
@@ -2736,6 +2730,13 @@
         }
 
         // ==================== BOOT APPLICATION ====================
+        function hideSplashScreen() {
+            const splash = document.getElementById('app-splash');
+            if (!splash) return;
+            splash.classList.add('hide-splash');
+            setTimeout(() => { if (splash && splash.parentNode) splash.style.display = 'none'; }, 700);
+        }
+
         function bootStudioApp() {
             loadStateFromStorage();
             initAppIconAndManifest();
@@ -2748,6 +2749,8 @@
             } catch (e) {
                 console.warn('3D skipped:', e);
             }
+            // Hide opening loading animation after app is ready
+            setTimeout(hideSplashScreen, 1200);
         }
 
         if (document.readyState === 'loading') {

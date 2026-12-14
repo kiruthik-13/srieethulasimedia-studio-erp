@@ -1,11 +1,13 @@
-﻿const CACHE_NAME = 'srieethulasimedia-erp-v1';
+﻿const CACHE_NAME = 'srieethulasimedia-erp-v2-logo';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './logo.png',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './favicon.png'
 ];
 
 self.addEventListener('install', (event) => {
