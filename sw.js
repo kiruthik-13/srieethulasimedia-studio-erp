@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'srieethulasimedia-erp-v3-logo';
+﻿const CACHE_NAME = 'srieethulasimedia-erp-v4-splash';
 const ASSETS = [
   './',
   './index.html',
