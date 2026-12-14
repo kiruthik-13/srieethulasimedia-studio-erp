@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050816">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SRIEETHULASIMEDIA">
+    <title>SRIEETHULASIMEDIA - Studio ERP & Billing Software</title>
+    <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050816'/%3E%3Ccircle cx='64' cy='58' r='36' fill='%23f59e0b'/%3E%3Crect x='42' y='46' width='44' height='26' rx='6' fill='%230f172a'/%3E%3Ccircle cx='64' cy='59' r='9' fill='%23fde047'/%3E%3Ctext x='64' y='112' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='14' fill='%23fde68a'%3ESTM STUDIO%3C/text%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800;900&family=Baloo+Thambi+2:wght@700;800&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 48%, #fef3c7 100%);
+            color: #0f172a;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        /* Offline Fallback Core Layout Classes */
+        .hidden { display: none !important; }
+        .grid { display: grid; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .w-full { width: 100%; }
+        .max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+        .text-center { text-align: center; }
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        /* Night Galaxy Starry Sky Header */
+        .galaxy-header-bg {
+            background: radial-gradient(ellipse at 50% 100%, rgba(245, 158, 11, 0.25) 0%, rgba(30, 27, 75, 0.94) 45%, #050816 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #f59e0b;
+            box-shadow: 0 18px 40px -10px rgba(5, 8, 22, 0.65);
+        }
+        .galaxy-stars {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 15% 25%, #ffffff, transparent),
+                radial-gradient(1.5px 1.5px at 32% 65%, #fde68a, transparent),
+                radial-gradient(2px 2px at 48% 18%, #e0e7ff, transparent),
+                radial-gradient(1.5px 1.5px at 68% 42%, #ffffff, transparent),
+                radial-gradient(2.5px 2.5px at 84% 28%, #fcd34d, transparent),
+                radial-gradient(1.5px 1.5px at 90% 75%, #ffffff, transparent),
+                radial-gradient(2px 2px at 10% 80%, #bae6fd, transparent),
+                radial-gradient(1.5px 1.5px at 58% 82%, #ffffff, transparent);
+            background-size: 320px 220px;
+            animation: twinkleStars 6s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes twinkleStars {
+            0% { opacity: 0.55; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.03); }
+        }
+
+        /* Golden Typography Title */
+        .brand-gold-title {
+            background: linear-gradient(180deg, #ffffff 0%, #fde68a 45%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(245, 158, 11, 0.45));
+            letter-spacing: 0.14em;
+        }
+
+        /* Static Stylish 3D Tamil Typography (No Animation) */
+        .tamil-stylish-static {
+            font-family: 'Noto Sans Tamil', sans-serif;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+        }
+
+        /* 3D Interactive Module Cards */
+        .module-3d-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .module-3d-card:hover {
+            transform: translateY(-7px) scale(1.015);
+            box-shadow: 0 22px 45px -10px rgba(15, 23, 42, 0.2), 0 0 0 3px rgba(245, 158, 11, 0.35);
+            border-color: #f59e0b;
+        }
+        .module-3d-card:active {
+            transform: scale(0.98);
+        }
+
+        /* Click Ripple Animation */
+        .click-ripple {
+            position: fixed;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleAnim 0.6s ease-out forwards;
+            background: radial-gradient(circle, rgba(245,158,11,0.55) 0%, rgba(56,189,248,0.2) 60%, transparent 100%);
+            pointer-events: none;
+            z-index: 9999;
+            width: 90px;
+            height: 90px;
+        }
+        @keyframes rippleAnim {
+            to { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+        }
+
+        /* A4 Print Rules */
+        @media print {
+            body * { visibility: hidden !important; }
+            #print-area, #print-area * { visibility: visible !important; }
+            #print-area {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 15mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                z-index: 99999 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- 3D Visual Background Canvas (Camera, Lens, Filter, Tripod, Gimbal, Drone, Film Reel) -->
+    <div id="three-bg-container" class="fixed inset-0 pointer-events-none z-0 opacity-35"></div>
+
+    <!-- Top Galaxy Brand Header -->
+    <header id="studio-brand-header" class="galaxy-header-bg text-white relative z-10 no-print"></header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 relative z-10 no-print">
+        <!-- Home Hub 9 Cards Grid -->
+        <div id="home-hub-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Active Module Viewport -->
+        <div id="module-viewport" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-slate-200 p-4 sm:p-6"></div>
+    </main>
+
+    <!-- A4 Print Output Container -->
+    <div id="print-area" class="hidden"></div>
+
+    <!-- Modal Overlay -->
+    <div id="app-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-amber-400 p-6">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                <h3 id="modal-title" class="text-xl font-black text-slate-900">Details</h3>
+                <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-black flex items-center justify-center">✕</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Message Box -->
+    <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-2xl shadow-2xl font-bold text-white text-sm flex items-center gap-2.5 transition-all no-print"></div>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="restore-file-input" accept=".json" class="hidden" onchange="handleRestoreFile(event)">
+    <input type="file" id="showcase-photo-input" accept="image/*" class="hidden" onchange="handleShowcasePhotoUpload(event)">
+    <input type="file" id="quotation-photo-input" accept="image/*" class="hidden" onchange="handleQuotationPhotoUpload(event)">
+    <input type="file" id="custom-shutter-input" accept="audio/*" class="hidden" onchange="handleCustomShutterUpload(event)">
+
+    <script>
+        // ==================== STATE & STORAGE ====================
+        const STORAGE_KEY = 'SRIEETHULASIMEDIA_ERP_V5_DATA';
+        let soundEnabled = true;
+        let currentModule = null;
+        let activeShowcaseSlot = 0;
+        let tempQuotationPhoto = '';
+
+        const defaultState = {
+            activeYear: '2026',
+            logoVariant: 'sun', // 'sun' or 'horizontal'
+            customShutterAudio: '',
+            studioProfile: {
+                nameEn: 'SRIEETHULASIMEDIA',
+                nameTa: 'ஸ்ரீ துளசி மீடியா',
+                address: 'துறையூர் ரோடு பஸ் ஸ்டாப், நாமக்கல் (Thuraiyur Road Bus Stop, Namakkal)',
+                phone: '7708200777',
+                email: 'srieethulasimedia@gmail.com',
+                socialHandle: '@srieethulasimedia'
+            },
+            showcasePhotos: ['', '', '', ''],
+            rates: {
+                studioPrints: [
+                    { id: 'sp1', name: 'Passport Size (8 Copies)', rate: 100, stockDeductions: [{ item: '4x6 Photo Paper', qty: 1 }, { item: 'Passport Cover', qty: 1 }] },
+                    { id: 'sp2', name: 'Passport Size (16 Copies)', rate: 160, stockDeductions: [{ item: '4x6 Photo Paper', qty: 2 }, { item: 'Passport Cover', qty: 2 }] },
+                    { id: 'sp3', name: 'Max Size (4x6)', rate: 50, stockDeductions: [{ item: '4x6 Photo Paper', qty: 1 }] },
+                    { id: 'sp4', name: '6x8 Postcard Photo', rate: 100, stockDeductions: [{ item: '6x8 Photo Paper', qty: 1 }] },
+                    { id: 'sp5', name: 'A4 Full Photo Print', rate: 150, stockDeductions: [{ item: 'A4 Photo Paper', qty: 1 }] },
+                    { id: 'sp6', name: '12x18 Poster Print', rate: 300, stockDeductions: [{ item: '12x18 Art Paper', qty: 1 }] }
+                ],
+                photoFrames: [
+                    { id: 'pf1', name: '6x8 Lamination Frame', rate: 250, stockDeductions: [{ item: '6x8 Frame & Lamination', qty: 1 }, { item: '6x8 Photo Paper', qty: 1 }] },
+                    { id: 'pf2', name: '8x12 (A4) Lamination Frame', rate: 450, stockDeductions: [{ item: '8x12 Frame & Lamination', qty: 1 }, { item: 'A4 Photo Paper', qty: 1 }] },
+                    { id: 'pf3', name: '12x18 Lamination Frame', rate: 850, stockDeductions: [{ item: '12x18 Frame & Lamination', qty: 1 }, { item: '12x18 Art Paper', qty: 1 }] },
+                    { id: 'pf4', name: '16x24 Big Wall Frame', rate: 1800, stockDeductions: [{ item: '16x24 Frame & Lamination', qty: 1 }] },
+                    { id: 'pf5', name: '20x30 Royal Frame', rate: 2800, stockDeductions: [{ item: '20x30 Frame & Lamination', qty: 1 }] }
+                ],
+                eventTypes: [
+                    'திருமணம் (Wedding)',
+                    'நிச்சயதார்த்தம் (Engagement)',
+                    'பிறந்தநாள் விழா (Birthday)',
+                    'பூப்பு நீராட்டு விழா (Puberty Function)',
+                    'புதுமனை புகுவிழா (House Warming)',
+                    'வளைகாப்பு (Baby Shower)',
+                    'மணிவிழா (60th Wedding)',
+                    'காதணி விழா (Ear Piercing)'
+                ],
+                albumTypes: [
+                    { id: 'al1', name: '12x36 Karizma Synthetic Album (Per Sheet)', rate: 350 },
+                    { id: 'al2', name: '12x36 Canvera HD Matte/Glossy (Per Sheet)', rate: 450 },
+                    { id: 'al3', name: '12x30 Mini Karizma Album (Per Sheet)', rate: 280 },
+                    { id: 'al4', name: '15x24 Royal Layflat Album (Per Sheet)', rate: 550 }
+                ],
+                b2bRates: [
+                    { id: 'b1', name: '12x36 Album Designing Only (Per Sheet)', rate: 60 },
+                    { id: 'b2', name: '12x36 Designing + Color Correction (Per Sheet)', rate: 85 },
+                    { id: 'b3', name: '12x30 Album Designing (Per Sheet)', rate: 50 },
+                    { id: 'b4', name: 'Traditional Video Editing (Per Hour)', rate: 800 },
+                    { id: 'b5', name: 'Candid Highlights Teaser Editing', rate: 2500 }
+                ]
+            },
+            stock: [
+                { id: 'st1', name: '4x6 Photo Paper', category: 'Paper', qty: 450, minAlert: 50, unit: 'Sheets' },
+                { id: 'st_cover', name: 'Passport Cover', category: 'Cover', qty: 300, minAlert: 40, unit: 'Covers' },
+                { id: 'st2', name: '6x8 Photo Paper', category: 'Paper', qty: 200, minAlert: 30, unit: 'Sheets' },
+                { id: 'st3', name: 'A4 Photo Paper', category: 'Paper', qty: 180, minAlert: 25, unit: 'Sheets' },
+                { id: 'st4', name: '12x18 Art Paper', category: 'Paper', qty: 90, minAlert: 15, unit: 'Sheets' },
+                { id: 'st5', name: '6x8 Frame & Lamination', category: 'Frame', qty: 35, minAlert: 5, unit: 'Nos' },
+                { id: 'st6', name: '8x12 Frame & Lamination', category: 'Frame', qty: 28, minAlert: 5, unit: 'Nos' },
+                { id: 'st7', name: '12x18 Frame & Lamination', category: 'Frame', qty: 18, minAlert: 4, unit: 'Nos' },
+                { id: 'st8', name: '16x24 Frame & Lamination', category: 'Frame', qty: 10, minAlert: 2, unit: 'Nos' },
+                { id: 'st9', name: '20x30 Frame & Lamination', category: 'Frame', qty: 6, minAlert: 2, unit: 'Nos' }
+            ],
+            bills: [
+                {
+                    id: 'STM-2026-1001',
+                    date: new Date().toISOString().slice(0, 10),
+                    module: 'Studio Work',
+                    customerName: 'கார்த்திக் ராஜா (Karthik)',
+                    phone: '9842712345',
+                    eventDate: '',
+                    itemsDesc: 'Passport Size (16 Copies) x 1',
+                    total: 160,
+                    advance: 160,
+                    balance: 0,
+                    notes: 'Urgent Print'
+                },
+                {
+                    id: 'STM-2026-1002',
+                    date: new Date().toISOString().slice(0, 10),
+                    module: 'Event & Album Work',
+                    customerName: 'செந்தில் குமார் & பிரியா',
+                    phone: '9443256789',
+                    eventDate: new Date().toISOString().slice(0, 10),
+                    itemsDesc: 'திருமணம் (Wedding) - 12x36 Canvera HD (40 Sheets) + Candid Photo/Video',
+                    total: 45000,
+                    advance: 25000,
+                    balance: 20000,
+                    notes: 'Namakkal Mahal'
+                }
+            ],
+            quotations: [],
+            expenses: [
+                {
+                    id: 'EXP-101',
+                    date: new Date().toISOString().slice(0, 10),
+                    category: 'Lab / Printing Cost',
+                    description: 'Album Printing & Ink Purchase',
+                    amount: 3500
+                }
+            ]
+        };
+
+        let appState = JSON.parse(JSON.stringify(defaultState));
+
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = Object.assign({}, defaultState, parsed);
+                    if (!appState.rates) appState.rates = defaultState.rates;
+                    if (!appState.stock) appState.stock = defaultState.stock;
+                    if (!appState.bills) appState.bills = [];
+                    if (!appState.quotations) appState.quotations = [];
+                    if (!appState.expenses) appState.expenses = [];
+                    if (!appState.showcasePhotos) appState.showcasePhotos = ['', '', '', ''];
+                    if (!appState.stock.some(s => s.name === 'Passport Cover')) {
+                        appState.stock.splice(1, 0, { id: 'st_cover', name: 'Passport Cover', category: 'Cover', qty: 300, minAlert: 40, unit: 'Covers' });
+                    }
+                }
+            } catch (e) {
+                console.warn('Storage load fallback:', e);
+            }
+        }
+
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Storage save error:', e);
+            }
+        }
+
+        // ==================== DSLR CAMERA SHUTTER SOUND & RIPPLE ====================
+        let customAudioPlayer = null;
+        function playShutterSound() {
+            if (!soundEnabled) return;
+            try {
+                if (appState.customShutterAudio) {
+                    if (!customAudioPlayer || customAudioPlayer.src !== appState.customShutterAudio) {
+                        customAudioPlayer = new Audio(appState.customShutterAudio);
+                    }
+                    customAudioPlayer.currentTime = 0;
+                    customAudioPlayer.play().catch(() => {});
+                    return;
+                }
+
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    if (!window._shutterCtx) window._shutterCtx = new AudioCtx();
+                    const ctx = window._shutterCtx;
+                    if (ctx.state === 'suspended') ctx.resume();
+
+                    const now = ctx.currentTime;
+                    const createClickPulse = (startTime, duration, filterFreq, gainVal) => {
+                        const bufferSize = Math.floor(ctx.sampleRate * duration);
+                        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                        const data = buffer.getChannelData(0);
+                        for (let i = 0; i < bufferSize; i++) {
+                            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+                        }
+                        const noise = ctx.createBufferSource();
+                        noise.buffer = buffer;
+
+                        const filter = ctx.createBiquadFilter();
+                        filter.type = 'bandpass';
+                        filter.frequency.setValueAtTime(filterFreq, startTime);
+                        filter.Q.setValueAtTime(1.8, startTime);
+
+                        const gain = ctx.createGain();
+                        gain.gain.setValueAtTime(gainVal, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                        noise.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(ctx.destination);
+                        noise.start(startTime);
+                    };
+
+                    createClickPulse(now, 0.038, 2200, 0.65);
+                    createClickPulse(now + 0.055, 0.042, 3100, 0.75);
+                    createClickPulse(now + 0.105, 0.032, 1100, 0.45);
+                }
+            } catch (e) {}
+        }
+
+        window.handleCustomShutterUpload = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                appState.customShutterAudio = ev.target.result;
+                customAudioPlayer = new Audio(appState.customShutterAudio);
+                saveStateToStorage();
+                playShutterSound();
+                showToast('Custom Camera Shutter MP3 Attached!', 'success');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        document.addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            ripple.className = 'click-ripple';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 650);
+        });
+
+        window.toggleSound = function() {
+            soundEnabled = !soundEnabled;
+            renderStudioBrandHeader();
+            showToast(soundEnabled ? 'Camera Shutter Sound ON' : 'Sound Muted', 'info');
+        };
+
+        // ==================== DESKTOP APP ICON & SHORTCUT CREATOR ====================
+        function generateStudioAppIconDataURL(size = 256) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const r = size * 0.22;
+
+            // Rounded Dark Galaxy Square Background
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(size - r, 0);
+            ctx.quadraticCurveTo(size, 0, size, r);
+            ctx.lineTo(size, size - r);
+            ctx.quadraticCurveTo(size, size, size - r, size);
+            ctx.lineTo(r, size);
+            ctx.quadraticCurveTo(0, size, 0, size - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+
+            const bgGrad = ctx.createRadialGradient(size * 0.5, size * 0.45, size * 0.05, size * 0.5, size * 0.5, size * 0.75);
+            bgGrad.addColorStop(0, '#1e1b4b');
+            bgGrad.addColorStop(1, '#050816');
+            ctx.fillStyle = bgGrad;
+            ctx.fill();
+
+            // Golden Border
+            ctx.lineWidth = size * 0.03;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.stroke();
+
+            // Evening Golden Sun
+            const sunGrad = ctx.createLinearGradient(0, size * 0.15, 0, size * 0.65);
+            sunGrad.addColorStop(0, '#fef08a');
+            sunGrad.addColorStop(0.5, '#f59e0b');
+            sunGrad.addColorStop(1, '#ea580c');
+            ctx.fillStyle = sunGrad;
+            ctx.beginPath();
+            ctx.arc(size * 0.5, size * 0.43, size * 0.25, 0, Math.PI * 2);
+            ctx.fill();
+
+            // DSLR Camera Silhouette in Center
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(size * 0.31, size * 0.36, size * 0.38, size * 0.21);
+            ctx.fillRect(size * 0.42, size * 0.31, size * 0.16, size * 0.06);
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(size * 0.5, size * 0.465, size * 0.075, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(size * 0.5, size * 0.465, size * 0.042, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Brand Text at Bottom
+            ctx.fillStyle = '#fde68a';
+            ctx.font = `900 ${Math.round(size * 0.095)}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.fillText('SRIEETHULASI', size * 0.5, size * 0.78);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 ${Math.round(size * 0.07)}px sans-serif`;
+            ctx.fillText('MEDIA ERP', size * 0.5, size * 0.89);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function initAppIconAndManifest() {
+            try {
+                const iconPng = generateStudioAppIconDataURL(256);
+                const fav = document.getElementById('dynamic-favicon');
+                if (fav) fav.href = iconPng;
+
+                const appleIcon = document.createElement('link');
+                appleIcon.rel = 'apple-touch-icon';
+                appleIcon.href = iconPng;
+                document.head.appendChild(appleIcon);
+
+                const manifestObj = {
+                    name: 'SRIEETHULASIMEDIA Studio ERP',
+                    short_name: 'SRIEETHULASI',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#050816',
+                    theme_color: '#050816',
+                    icons: [
+                        { src: iconPng, sizes: '256x256', type: 'image/png' },
+                        { src: generateStudioAppIconDataURL(512), sizes: '512x512', type: 'image/png' }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                manifestLink.href = URL.createObjectURL(manifestBlob);
+                document.head.appendChild(manifestLink);
+            } catch (e) {}
+        }
+
+        window.openDesktopAppIconGuide = function() {
+            playShutterSound();
+            const iconPreview = generateStudioAppIconDataURL(128);
+            showModal('Desktop App Icon & Shortcut உருவாக்கும் முறை', `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 bg-slate-900 text-white p-4 rounded-2xl border-2 border-amber-400">
+                        <img src="${iconPreview}" alt="Studio App Icon" class="w-20 h-20 rounded-2xl shadow-lg border border-amber-300">
+                        <div>
+                            <div class="text-base font-black text-amber-300">SRIEETHULASIMEDIA Studio ERP</div>
+                            <p class="text-xs text-slate-200 mt-1">இந்த செயலியை உங்கள் கம்ப்யூட்டர் Desktop-ல் அசல் சாப்ட்வேர் ஐகானாக (App Icon) வைத்து டபுள்-கிளிக் செய்து இயக்கலாம்!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs space-y-2.5 text-slate-800">
+                        <div class="font-black text-sm text-amber-900"><i class="fa-solid fa-desktop"></i> வழி 1: Chrome / Edge வழியாக நேரடி App Icon உருவாக்குவது (மிக எளிது):</div>
+                        <ol class="list-decimal pl-5 space-y-1.5 font-bold">
+                            <li>முதலில் <b>Download App (.html)</b> அழுத்தி கோப்பை உங்கள் <b>D: Drive</b>-ல் சேமித்து, அதை <b>Google Chrome</b> அல்லது <b>Microsoft Edge</b>-ல் திறக்கவும்.</li>
+                            <li>பிரவுசரின் மேல் வலது மூலையில் உள்ள <b>⋮ (மூன்று புள்ளிகள்)</b> அழுத்தவும்.</li>
+                            <li><b>Cast, save, and share → Create shortcut...</b> (அல்லது Edge-ல் <b>Apps → Install this site as an app</b>) என்பதைக் கிளிக் செய்யவும்.</li>
+                            <li><b>"Open as window"</b> என்பதில் டிக் (✓) செய்து <b>Create / Install</b> அழுத்தினால், உங்கள் Desktop-ல் <b>SRIEETHULASIMEDIA</b> ஐகான் உருவாகிவிடும்!</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs space-y-2 text-slate-800">
+                        <div class="font-black text-sm text-sky-900"><i class="fa-solid fa-icons"></i> வழி 2: Windows Shortcut-க்கு அசல் Studio Logo Icon (.ico) மாற்றுவது:</div>
+                        <p class="font-bold">கீழே உள்ள <b>Download Studio Icon (.ico)</b> பட்டனை அழுத்தி ஐகானை டவுன்லோட் செய்து கொள்ளுங்கள். உங்கள் Desktop Shortcut மீது <b>Right-Click → Properties → Change Icon → Browse</b> கொடுத்து இந்த <code>SRIEETHULASIMEDIA_Icon.ico</code> ஃபைலைத் தேர்ந்தெடுத்தால் அழகான ஸ்டுடியோ லோகோ ஐகானாக மாறிவிடும்!</p>
+                        <div class="pt-1 flex flex-wrap gap-2">
+                            <button onclick="downloadStudioIcoFile()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black text-xs shadow flex items-center gap-1.5">
+                                <i class="fa-solid fa-download"></i> Download Studio Icon (.ico)
+                            </button>
+                            <button onclick="downloadStudioPngIcon()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-xs shadow flex items-center gap-1.5">
+                                <i class="fa-solid fa-image"></i> Download Icon (.png)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `);
+        };
+
+        window.downloadStudioPngIcon = function() {
+            playShutterSound();
+            const dataUrl = generateStudioAppIconDataURL(256);
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = 'SRIEETHULASIMEDIA_Logo_Icon.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Studio PNG Icon Downloaded!', 'success');
+        };
+
+        window.downloadStudioIcoFile = function() {
+            playShutterSound();
+            // Generate valid Windows .ICO container wrapping a 128x128 PNG image
+            const pngDataUrl = generateStudioAppIconDataURL(128);
+            const base64 = pngDataUrl.split(',')[1];
+            const binaryStr = atob(base64);
+            const pngBytes = new Uint8Array(binaryStr.length);
+            for (let i = 0; i < binaryStr.length; i++) pngBytes[i] = binaryStr.charCodeAt(i);
+
+            const headerSize = 6 + 16;
+            const totalSize = headerSize + pngBytes.length;
+            const icoBuffer = new ArrayBuffer(totalSize);
+            const view = new DataView(icoBuffer);
+
+            // ICONDIR
+            view.setUint16(0, 0, true); // Reserved
+            view.setUint16(2, 1, true); // Type 1 = ICO
+            view.setUint16(4, 1, true); // Count = 1 image
+
+            // ICONDIRENTRY
+            view.setUint8(6, 128); // Width
+            view.setUint8(7, 128); // Height
+            view.setUint8(8, 0);   // Color palette
+            view.setUint8(9, 0);   // Reserved
+            view.setUint16(10, 1, true); // Color planes
+            view.setUint16(12, 32, true); // Bits per pixel
+            view.setUint32(14, pngBytes.length, true); // Size of PNG data
+            view.setUint32(18, headerSize, true); // Offset to PNG data
+
+            const outBytes = new Uint8Array(icoBuffer);
+            outBytes.set(pngBytes, headerSize);
+
+            const blob = new Blob([outBytes], { type: 'image/x-icon' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'SRIEETHULASIMEDIA_Icon.ico';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+            showToast('Windows Desktop .ICO Icon Downloaded!', 'success');
+        };
+
+        // ==================== CUSTOM PHOTOGRAPHY & VIDEOGRAPHY SVG LOGO ====================
+        function getStudioEmblemSvg(isPrint = false) {
+            const subColor = isPrint ? '#b45309' : '#fde68a';
+            const sizeClass = isPrint ? 'w-60 h-auto mx-auto' : 'w-80 sm:w-96 md:w-[460px] h-auto mx-auto';
+            if (appState.logoVariant === 'horizontal') {
+                return `
+                <svg viewBox="0 0 440 112" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldSunH" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fef08a"/>
+                            <stop offset="50%" stop-color="#f59e0b"/>
+                            <stop offset="100%" stop-color="#ea580c"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Evening Sun Circle -->
+                    <circle cx="62" cy="56" r="40" fill="url(#goldSunH)"/>
+                    <!-- Photographer Shooting with Big Telephoto Lens -->
+                    <circle cx="43" cy="40" r="8.5" fill="#0f172a"/>
+                    <path d="M28 88 Q36 53 50 56 L55 88 Z" fill="#0f172a"/>
+                    <path d="M47 56 L62 50 L62 58 L47 64 Z" fill="#0f172a"/>
+                    <!-- DSLR Camera Body + Long Telephoto Lens + Glass Element -->
+                    <rect x="52" y="38" width="22" height="14" rx="3" fill="#0f172a"/>
+                    <rect x="57" y="34" width="10" height="5" rx="1.5" fill="#0f172a"/>
+                    <rect x="74" y="39" width="24" height="12" rx="2" fill="#0f172a"/>
+                    <ellipse cx="98" cy="45" rx="3" ry="6" fill="#38bdf8"/>
+                    <!-- Tripod Stand -->
+                    <path d="M62 88 L73 52 L84 88 M73 52 L73 90" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Stylish Static Tamil Typography (No Photography & Videography text) -->
+                    <text x="115" y="56" class="${isPrint ? '' : 'tamil-stylish-static'}" font-family="'Baloo Thambi 2', 'Tiro Tamil', 'Noto Sans Tamil', sans-serif" font-weight="800" font-size="25" letter-spacing="2.4" fill="${isPrint ? '#92400e' : 'url(#goldSunH)'}" stroke="${isPrint ? '#0f172a' : '#78350f'}" stroke-width="0.6">ஸ்ரீ  துளசி  மீடியா</text>
+                    <text x="118" y="82" font-family="'Inter', sans-serif" font-weight="900" font-size="11.5" letter-spacing="6" fill="${subColor}">- STUDIO -</text>
+                    <!-- Heavy Duty Tripod Supporting the Camera & Lens -->
+                    <path d="M62 88 L73 52 L84 88 M73 52 L73 90" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Clean Bold Tamil Typography -->
+                    <text x="115" y="58" class="${isPrint ? '' : 'tamil-stylish-static'}" font-family="'Noto Sans Tamil', sans-serif" font-weight="900" font-size="27" letter-spacing="1.5" fill="${isPrint ? '#0f172a' : '#fde047'}">ஸ்ரீ துளசி மீடியா</text>
+                    <text x="118" y="83" font-family="'Inter', sans-serif" font-weight="900" font-size="11.5" letter-spacing="6" fill="${subColor}">- STUDIO -</text>
+                </svg>`;
+            }
+            return `
+            <svg viewBox="0 0 380 170" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="eveningSun" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="50%" stop-color="#f59e0b"/>
+                        <stop offset="100%" stop-color="#ea580c"/>
+                    </linearGradient>
+                </defs>
+                <!-- Golden Evening Sun -->
+                <circle cx="190" cy="58" r="48" fill="url(#eveningSun)"/>
+                <!-- Ground Horizon -->
+                <path d="M105 102 Q190 93 275 102" stroke="${isPrint ? '#0f172a' : '#fde68a'}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+
+                <!-- Photographer Looking Through Viewfinder & Holding Big DSLR Telephoto Lens -->
+                <circle cx="156" cy="43" r="9" fill="#0f172a"/>
+                <path d="M148 37 L166 37 L162 33 L150 33 Z" fill="#0f172a"/>
+                <path d="M140 99 Q148 56 164 58 L168 99 Z" fill="#0f172a"/>
+                <path d="M158 58 L175 51 L196 52 L196 58 L173 62 Z" fill="#0f172a"/>
+                <!-- DSLR Camera Body at Eye Level -->
+                <rect x="166" y="39" width="23" height="15" rx="3" fill="#0f172a"/>
+                <rect x="171" y="34" width="11" height="6" rx="1.5" fill="#0f172a"/>
+                <!-- Big Telephoto Camera Lens & Front Glass Reflection -->
+                <rect x="189" y="40" width="32" height="13" rx="2.5" fill="#0f172a"/>
+                <rect x="216" y="38" width="7" height="17" rx="1.5" fill="#0f172a"/>
+                <ellipse cx="224" cy="46.5" rx="3" ry="7.5" fill="#38bdf8"/>
+                <!-- Heavy Duty Tripod Supporting the Camera & Lens -->
+                <path d="M174 100 L188 54 L203 100 M188 54 L188 101" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Clean, Large, Bold & Crystal-Clear Tamil Typography (No Cut/Stroke Artifacts) -->
+                <text x="190" y="138" text-anchor="middle" class="${isPrint ? '' : 'tamil-stylish-static'}" font-family="'Noto Sans Tamil', sans-serif" font-weight="900" font-size="31" letter-spacing="1.5" fill="${isPrint ? '#0f172a' : '#fde047'}">ஸ்ரீ துளசி மீடியா</text>
+                <text x="190" y="160" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="900" font-size="11.5" letter-spacing="6" fill="${subColor}">- STUDIO -</text>
+            </svg>`;
+        }
+
+        // ==================== RENDER CENTERED GALAXY HEADER ====================
+        function renderStudioBrandHeader() {
+            const header = document.getElementById('studio-brand-header');
+            if (!header) return;
+
+            const currentYearNum = 2026;
+            const years = [currentYearNum, currentYearNum + 1, currentYearNum + 2, currentYearNum + 3];
+
+            header.innerHTML = `
+                <div class="galaxy-stars"></div>
+                <div class="max-w-7xl mx-auto px-4 py-4 relative z-10">
+                    <!-- Top Action Bar: Left (Date, Time & Year) | Right (Play Store/App Icon, Backup, Restore, Switch Logo, etc.) -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <!-- LEFT SIDE: Live Date, Month, Year & AM/PM Clock + Year Switcher -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="flex items-center gap-2 bg-slate-900/95 border-2 border-amber-400/80 rounded-xl px-3.5 py-1.5 shadow-lg">
+                                <i class="fa-solid fa-calendar-days text-amber-400 text-xs"></i>
+                                <span id="live-datetime-clock" class="text-xs sm:text-sm font-black text-amber-200 tracking-wide"></span>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-white/10 border border-amber-400/50 rounded-xl px-3 py-1.5 backdrop-blur-md">
+                                <span class="text-xs font-bold text-amber-200">Year:</span>
+                                <select onchange="changeActiveYear(this.value)" class="bg-slate-900 text-amber-300 font-black text-xs rounded-lg px-2 py-1 border border-amber-400/40 outline-none cursor-pointer">
+                                    ${years.map(y => `<option value="${y}" ${String(appState.activeYear) === String(y) ? 'selected' : ''}>${y} ${y === currentYearNum ? '(Current)' : y === currentYearNum + 1 ? '(Next)' : ''}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT SIDE: Play Store / App Icon, Backup, Restore, Switch Logo, Clear Sample & Sound -->
+                        <div class="flex flex-wrap items-center justify-end gap-2">
+                            <button onclick="openDesktopAppIconGuide()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs shadow-lg border border-indigo-300/50 flex items-center gap-1.5 transition" title="Play Store / Desktop App Icon">
+                                <i class="fa-brands fa-google-play text-emerald-300"></i> App / Play Store
+                            </button>
+                            <button onclick="exportJSONBackup()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-hard-drive"></i> Backup
+                            </button>
+                            <button onclick="document.getElementById('restore-file-input').click()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-upload"></i> Restore
+                            </button>
+                            <button onclick="switchLogoVariant()" class="px-3 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 font-extrabold text-xs border border-amber-400/50 flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-repeat"></i> Switch Logo
+                            </button>
+                            <button onclick="downloadStandaloneSoftware()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-download"></i> App File
+                            </button>
+                            <button onclick="clearSampleData()" class="px-2.5 py-1.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white font-extrabold text-xs shadow flex items-center gap-1 transition">
+                                <i class="fa-solid fa-broom"></i> Clear
+                            </button>
+                            <button onclick="document.getElementById('custom-shutter-input').click()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-amber-200 font-bold text-xs border border-white/20 flex items-center gap-1" title="Upload Custom MP3 Shutter Sound">
+                                <i class="fa-solid fa-music"></i> MP3
+                            </button>
+                            <button onclick="toggleSound()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-amber-300 flex items-center justify-center border border-white/20" title="Shutter Sound ON/OFF">
+                                <i class="fa-solid ${soundEnabled ? 'fa-volume-high' : 'fa-volume-xmark'}"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CENTERED STUDIO LOGO (LARGER) & COMPACT BRAND NAME -->
+                    <div class="flex flex-col items-center justify-center text-center py-1">
+                        <div class="mb-1 transform hover:scale-105 transition duration-300">
+                            ${getStudioEmblemSvg(false)}
+                        </div>
+                        <h1 class="text-xl sm:text-2xl md:text-3xl font-black brand-gold-title tracking-widest uppercase leading-tight">
+                            ${appState.studioProfile.nameEn}
+                        </h1>
+
+                        <!-- Contact & Unified Social Handle (@srieethulasimedia) -->
+                        <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
+                            <a href="tel:${appState.studioProfile.phone}" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-200 font-extrabold text-xs sm:text-sm flex items-center gap-2 hover:bg-white/20 transition">
+                                <i class="fa-solid fa-phone text-emerald-400"></i> ${appState.studioProfile.phone}
+                            </a>
+                            <a href="mailto:${appState.studioProfile.email}" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-sky-200 font-extrabold text-xs sm:text-sm flex items-center gap-2 hover:bg-white/20 transition">
+                                <i class="fa-solid fa-envelope text-amber-300"></i> ${appState.studioProfile.email}
+                            </a>
+                            <div class="px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-900/80 via-slate-900/90 to-rose-900/80 border border-amber-400/60 shadow-lg flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-xs shadow">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </span>
+                                <span class="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs shadow">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </span>
+                                <span class="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center text-white text-xs shadow">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </span>
+                                <span class="text-amber-300 font-black text-xs sm:text-sm tracking-wide">${appState.studioProfile.socialHandle}</span>
+                            </div>
+                        </div>
+
+                        <!-- 4-Slot Studio Photography Showcase Strip with Crop & Alter -->
+                        <div class="mt-4 w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            ${[0, 1, 2, 3].map(idx => {
+                                const imgSrc = appState.showcasePhotos[idx];
+                                const labels = ['Wedding Capture', 'Candid Portrait', 'Outdoor Shoot', 'Cinema Event'];
+                                return `
+                                <div class="group relative h-24 sm:h-28 rounded-2xl overflow-hidden border-2 border-amber-400/50 hover:border-amber-300 bg-white/5 flex items-center justify-center transition shadow-md">
+                                    ${imgSrc
+                                        ? `<img src="${imgSrc}" alt="${labels[idx]}" onclick="openShowcaseManageModal(${idx})" class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition duration-300">
+                                           <div class="absolute bottom-1.5 right-1.5 flex gap-1">
+                                               <button type="button" onclick="openShowcaseManageModal(${idx})" class="px-2 py-1 rounded-lg bg-slate-900/85 hover:bg-amber-500 text-white text-[10px] font-black shadow" title="Crop / Change">
+                                                   <i class="fa-solid fa-crop-simple"></i> Edit
+                                               </button>
+                                               <button type="button" onclick="removeShowcasePhoto(${idx})" class="px-2 py-1 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white text-[10px] font-black shadow" title="Remove">
+                                                   <i class="fa-solid fa-trash"></i>
+                                               </button>
+                                           </div>`
+                                        : `<div onclick="triggerShowcaseUpload(${idx})" class="w-full h-full flex flex-col items-center justify-center cursor-pointer text-center p-2 hover:bg-white/10">
+                                            <i class="fa-solid fa-camera-retro text-amber-300/85 text-lg mb-1"></i>
+                                            <div class="text-[11px] font-bold text-slate-200">+ Add & Crop ${labels[idx]}</div>
+                                           </div>`
+                                    }
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            updateLiveDateTimeClock();
+        }
+
+        function getFormattedDateTimeAMPM(dateObj = new Date()) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const dd = String(dateObj.getDate()).padStart(2, '0');
+            const mmm = months[dateObj.getMonth()];
+            const yyyy = dateObj.getFullYear();
+            let hrs = dateObj.getHours();
+            const mins = String(dateObj.getMinutes()).padStart(2, '0');
+            const secs = String(dateObj.getSeconds()).padStart(2, '0');
+            const ampm = hrs >= 12 ? 'PM' : 'AM';
+            hrs = hrs % 12;
+            hrs = hrs ? hrs : 12;
+            const hh = String(hrs).padStart(2, '0');
+            return `${dd}-${mmm}-${yyyy} | ${hh}:${mins}:${secs} ${ampm}`;
+        }
+
+        function updateLiveDateTimeClock() {
+            const el = document.getElementById('live-datetime-clock');
+            if (el) el.textContent = getFormattedDateTimeAMPM(new Date());
+            const modEl = document.getElementById('module-live-datetime');
+            if (modEl) modEl.textContent = getFormattedDateTimeAMPM(new Date());
+        }
+
+        window.changeActiveYear = function(yr) {
+            playShutterSound();
+            appState.activeYear = yr;
+            saveStateToStorage();
+            renderStudioBrandHeader();
+            if (currentModule) navigateTo(currentModule);
+            showToast(`Active Financial Year switched to ${yr}`, 'success');
+        };
+
+        window.switchLogoVariant = function() {
+            playShutterSound();
+            appState.logoVariant = appState.logoVariant === 'sun' ? 'horizontal' : 'sun';
+            saveStateToStorage();
+            renderStudioBrandHeader();
+        };
+
+        window.triggerShowcaseUpload = function(slotIdx) {
+            activeShowcaseSlot = slotIdx;
+            const inp = document.getElementById('showcase-photo-input');
+            inp.value = '';
+            inp.click();
+        };
+
+        window.removeShowcasePhoto = function(slotIdx) {
+            playShutterSound();
+            appState.showcasePhotos[slotIdx] = '';
+            saveStateToStorage();
+            renderStudioBrandHeader();
+            showToast('Showcase Photo Removed', 'info');
+        };
+
+        window.openShowcaseManageModal = function(slotIdx) {
+            activeShowcaseSlot = slotIdx;
+            const currentImg = appState.showcasePhotos[slotIdx];
+            if (!currentImg) {
+                triggerShowcaseUpload(slotIdx);
+                return;
+            }
+            openInteractiveCropper(currentImg, slotIdx);
+        };
+
+        let cropperState = { img: null, zoom: 1, offsetX: 0, offsetY: 0, slotIdx: 0 };
+
+        function openInteractiveCropper(dataUrl, slotIdx) {
+            const img = new Image();
+            img.onload = function() {
+                cropperState = { img, zoom: 1, offsetX: 0, offsetY: 0, slotIdx };
+                showModal('Crop & Adjust Showcase Photo (படத்தை வெட்டி அமைக்கவும்)', `
+                    <div class="space-y-4">
+                        <div class="flex justify-center bg-slate-900 rounded-2xl p-3 overflow-hidden">
+                            <canvas id="crop-preview-canvas" width="400" height="220" class="rounded-xl border-2 border-amber-400 max-w-full"></canvas>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                            <div>
+                                <label class="block text-xs font-black text-slate-700 mb-1">Zoom (பெரிதாக்கு)</label>
+                                <input type="range" id="crop-zoom" min="0.5" max="3" step="0.05" value="1" oninput="updateCropPreview()" class="w-full accent-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-700 mb-1">Left / Right (இடம்/வலம்)</label>
+                                <input type="range" id="crop-x" min="-200" max="200" step="2" value="0" oninput="updateCropPreview()" class="w-full accent-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-700 mb-1">Up / Down (மேல்/கீழ்)</label>
+                                <input type="range" id="crop-y" min="-200" max="200" step="2" value="0" oninput="updateCropPreview()" class="w-full accent-amber-500">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                            <button type="button" onclick="triggerShowcaseUpload(${slotIdx})" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs">
+                                <i class="fa-solid fa-image"></i> Choose Different Photo
+                            </button>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 font-bold text-xs">Cancel</button>
+                                <button type="button" onclick="saveCroppedShowcasePhoto()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow">
+                                    <i class="fa-solid fa-check"></i> Crop & Save Photo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `);
+                setTimeout(updateCropPreview, 50);
+            };
+            img.src = dataUrl;
+        }
+
+        window.updateCropPreview = function() {
+            const canvas = document.getElementById('crop-preview-canvas');
+            if (!canvas || !cropperState.img) return;
+            const ctx = canvas.getContext('2d');
+            const zoom = Number(document.getElementById('crop-zoom')?.value || 1);
+            const ox = Number(document.getElementById('crop-x')?.value || 0);
+            const oy = Number(document.getElementById('crop-y')?.value || 0);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const img = cropperState.img;
+            const baseScale = Math.max(canvas.width / img.width, canvas.height / img.height);
+            const drawW = img.width * baseScale * zoom;
+            const drawH = img.height * baseScale * zoom;
+            const dx = (canvas.width - drawW) / 2 + ox;
+            const dy = (canvas.height - drawH) / 2 + oy;
+
+            ctx.drawImage(img, dx, dy, drawW, drawH);
+        };
+
+        window.saveCroppedShowcasePhoto = function() {
+            const canvas = document.getElementById('crop-preview-canvas');
+            if (!canvas) return;
+            playShutterSound();
+            appState.showcasePhotos[cropperState.slotIdx] = canvas.toDataURL('image/jpeg', 0.88);
+            saveStateToStorage();
+            closeModal();
+            renderStudioBrandHeader();
+            showToast('Cropped Photo Saved to Header!', 'success');
+        };
+
+        window.handleShowcasePhotoUpload = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                openInteractiveCropper(ev.target.result, activeShowcaseSlot);
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // ==================== HOME HUB (9 COLORFUL 3D CARDS) ====================
+        function renderHomeHub() {
+            currentModule = null;
+            document.getElementById('module-viewport').classList.add('hidden');
+            const grid = document.getElementById('home-hub-grid');
+            grid.classList.remove('hidden');
+
+            const lowStockCount = appState.stock.filter(s => Number(s.qty) <= Number(s.minAlert)).length;
+            const todayStr = new Date().toISOString().slice(5, 10);
+            const wishCount = appState.bills.filter(b => b.eventDate && b.eventDate.slice(5, 10) === todayStr).length;
+            const pendingBalanceTotal = appState.bills.reduce((acc, b) => acc + Number(b.balance || 0), 0);
+
+            const cards = [
+                {
+                    id: 'studio',
+                    title: 'Studio Work',
+                    subtitle: 'Passport, Max, A4, 6x8 உடனடி பிரிண்ட் & ஆட்டோ ஸ்டாக்',
+                    icon: 'fa-camera',
+                    gradient: 'from-blue-600 to-cyan-500',
+                    badge: `${appState.bills.filter(b => b.module === 'Studio Work').length} Bills`
+                },
+                {
+                    id: 'frames',
+                    title: 'Photo Frame Work',
+                    subtitle: 'லேமினேஷன் & ராயல் போட்டோ பிரேம் ஆர்டர் பில்லிங்',
+                    icon: 'fa-image',
+                    gradient: 'from-purple-600 to-fuchsia-500',
+                    badge: `${appState.bills.filter(b => b.module === 'Photo Frame Work').length} Frames`
+                },
+                {
+                    id: 'events',
+                    title: 'Event & Album Work',
+                    subtitle: 'திருமணம், பிறந்தநாள், பூப்பு நீராட்டு, வளைகாப்பு & ஆல்பம்',
+                    icon: 'fa-video',
+                    gradient: 'from-rose-600 to-pink-500',
+                    badge: `${appState.bills.filter(b => b.module === 'Event & Album Work').length} Events`
+                },
+                {
+                    id: 'b2b',
+                    title: 'Other Studio B2B Work',
+                    subtitle: 'மற்ற ஸ்டுடியோ 12x36, 12x30 ஆல்பம் டிசைனிங் & எடிட்டிங்',
+                    icon: 'fa-layer-group',
+                    gradient: 'from-amber-600 to-orange-500',
+                    badge: `${appState.bills.filter(b => b.module === 'Other Studio B2B Work').length} B2B Jobs`
+                },
+                {
+                    id: 'quotation',
+                    title: 'Quotation & 10% Agreement',
+                    subtitle: 'கஸ்டமர் போட்டோ & மாதத்திற்கு 10% தாமதக் கட்டண ஒப்பந்தம்',
+                    icon: 'fa-file-signature',
+                    gradient: 'from-emerald-600 to-teal-500',
+                    badge: `${appState.quotations.length} Quotes`
+                },
+                {
+                    id: 'customers',
+                    title: 'Customers & Wishes',
+                    subtitle: 'பாக்கி வசூல் (Settle) & திருமண/பிறந்தநாள் WhatsApp வாழ்த்து',
+                    icon: 'fa-heart',
+                    gradient: 'from-red-600 to-rose-500',
+                    badge: wishCount > 0 ? `${wishCount} Today Wish!` : `Due ₹${pendingBalanceTotal}`
+                },
+                {
+                    id: 'stock',
+                    title: 'Stock Report',
+                    subtitle: 'பேப்பர், பிரேம், லேமினேஷன் இருப்பு & குறைந்த ஸ்டாக் எச்சரிக்கை',
+                    icon: 'fa-boxes-stacked',
+                    gradient: 'from-cyan-600 to-sky-500',
+                    badge: lowStockCount > 0 ? `${lowStockCount} Low Alert!` : 'Stock OK'
+                },
+                {
+                    id: 'accounts',
+                    title: 'Accounts & Balance Sheet',
+                    subtitle: 'தினசரி வரவு-செலவு, நிகர ரொக்கம் & A4 பேலன்ஸ் ஷீட்',
+                    icon: 'fa-scale-balanced',
+                    gradient: 'from-indigo-600 to-violet-600',
+                    badge: `Year ${appState.activeYear}`
+                },
+                {
+                    id: 'rates',
+                    title: 'Rate Card & Events Master',
+                    subtitle: 'அனைத்து வேலைகளின் நிலையான விலைப்பட்டியல் திருத்தம்',
+                    icon: 'fa-tags',
+                    gradient: 'from-yellow-500 to-amber-600',
+                    badge: 'Master Setup'
+                }
+            ];
+
+            grid.innerHTML = cards.map(c => `
+                <div onclick="navigateTo('${c.id}')" class="module-3d-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${c.gradient} text-white flex items-center justify-center text-2xl shadow-lg">
+                                <i class="fa-solid ${c.icon}"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 font-extrabold text-xs border border-slate-200">
+                                ${c.badge}
+                            </span>
+                        </div>
+                        <h2 class="text-xl font-black text-slate-900 mb-1.5">${c.title}</h2>
+                        <p class="text-sm font-bold text-slate-600 leading-relaxed">${c.subtitle}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-black text-amber-600">
+                        <span>OPEN MODULE / உள்ளே செல்ல</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== MODULE NAVIGATION ====================
+        window.navigateTo = function(moduleId) {
+            playShutterSound();
+            currentModule = moduleId;
+            document.getElementById('home-hub-grid').classList.add('hidden');
+            const vp = document.getElementById('module-viewport');
+            vp.classList.remove('hidden');
+
+            if (moduleId === 'studio') renderStandardBillingModule('Studio Work', appState.rates.studioPrints, true);
+            else if (moduleId === 'frames') renderStandardBillingModule('Photo Frame Work', appState.rates.photoFrames, true);
+            else if (moduleId === 'events') renderEventAlbumModule();
+            else if (moduleId === 'b2b') renderStandardBillingModule('Other Studio B2B Work', appState.rates.b2bRates, false);
+            else if (moduleId === 'quotation') renderQuotationModule();
+            else if (moduleId === 'customers') renderCustomersModule();
+            else if (moduleId === 'stock') renderStockModule();
+            else if (moduleId === 'accounts') renderAccountsModule();
+            else if (moduleId === 'rates') renderRateCardModule();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function getModuleHeaderBar(title, tamilTitle, printFnCall) {
+            const openedAt = getFormattedDateTimeAMPM(new Date());
+            return `
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <button onclick="playShutterSound(); renderHomeHub();" class="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-house"></i> Home / முகப்பு
+                        </button>
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-900">${title}</h2>
+                            <p class="text-xs font-bold text-amber-700">${tamilTitle} • Year ${appState.activeYear}</p>
+                            <div class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-slate-900 text-amber-300 text-[11px] font-black">
+                                <i class="fa-regular fa-clock"></i> Opened: ${openedAt} &nbsp;|&nbsp; Live: <span id="module-live-datetime">${openedAt}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="${printFnCall}" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-black text-sm shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i> Print Page (A4)
+                    </button>
+                </div>
+            `;
+        }
+
+        // ==================== 1, 2, 4. BILLING MODULES (STUDIO, FRAMES, B2B) ====================
+        function renderStandardBillingModule(moduleName, rateItems, hasStockLink) {
+            const vp = document.getElementById('module-viewport');
+            const moduleBills = appState.bills.filter(b => b.module === moduleName);
+
+            vp.innerHTML = `
+                ${getModuleHeaderBar(moduleName, 'உடனடி பில்லிங் & ரசீது பதிவு', `printModuleReport('${moduleName}')`)}
+                <form onsubmit="saveStandardBill(event, '${moduleName}', ${hasStockLink})" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">${moduleName === 'Other Studio B2B Work' ? 'Studio Name / ஸ்டுடியோ பெயர் *' : 'Customer Name / வாடிக்கையாளர் பெயர் *'}</label>
+                        <input type="text" id="bill-cust-name" required placeholder="பெயர் உள்ளிடவும்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Mobile / WhatsApp Number *</label>
+                        <input type="tel" id="bill-cust-phone" required placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Work / Item Selection *</label>
+                        <select id="bill-item-select" onchange="autoFillItemRate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+                            ${rateItems.map((it, i) => `<option value="${i}" data-rate="${it.rate}" data-name="${it.name}">${it.name}</option>`).join('')}
+                        </select>
+                    </div>
+                    ${moduleName === 'Studio Work' ? `
+                    <div>
+                        <label class="block text-xs font-black text-amber-800 mb-1">Passport Copy Option / காப்பி எண்ணிக்கை</label>
+                        <select id="bill-passport-copies" onchange="applyPassportCopyOption()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-400 font-black text-sm bg-amber-50 text-slate-900">
+                            <option value="standard">Standard / Selected Item</option>
+                            <option value="4">Passport - 4 Copies (1 Sheet)</option>
+                            <option value="8">Passport - 8 Copies (1 Sheet)</option>
+                            <option value="12">Passport - 12 Copies (2 Sheets)</option>
+                            <option value="16">Passport - 16 Copies (2 Sheets)</option>
+                            <option value="24">Passport - 24 Copies (3 Sheets)</option>
+                            <option value="32">Passport - 32 Copies (4 Sheets)</option>
+                            <option value="custom">Custom Copies (தனி காப்பி எண்ணிக்கை)</option>
+                        </select>
+                        <input type="number" id="bill-custom-copies" min="1" placeholder="எத்தனை காப்பி? (எ.கா: 10)" oninput="recalcBillTotal()" class="hidden mt-1.5 w-full px-3 py-1.5 rounded-xl border border-amber-400 font-bold text-xs bg-white">
+                    </div>` : ''}
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Quantity / எண்ணிக்கை (Sheets/Nos) *</label>
+                        <input type="number" id="bill-qty" value="1" min="1" oninput="recalcBillTotal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Unit Rate (₹) (தனி ரேட் மாற்ற) *</label>
+                        <input type="number" id="bill-unit-rate" value="${rateItems[0]?.rate || 0}" oninput="recalcBillTotal()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-300 bg-sky-50/40 font-black text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Location / எந்த ஊர் (Place) *</label>
+                        <input type="text" id="bill-location" value="நாமக்கல் (Namakkal)" placeholder="எந்த ஊர் / இடம்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Discount / தள்ளுபடி (₹)</label>
+                        <input type="number" id="bill-discount" value="0" min="0" oninput="recalcBillBalance()" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50/50 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Gross Total Amount (₹)</label>
+                        <input type="number" id="bill-total" value="${rateItems[0]?.rate || 0}" oninput="recalcBillBalance()" class="w-full px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-300 font-black text-base text-amber-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Advance / Paid Amount (₹) *</label>
+                        <input type="number" id="bill-advance" value="${rateItems[0]?.rate || 0}" oninput="recalcBillBalance()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Balance Due (₹)</label>
+                        <input type="number" id="bill-balance" value="0" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 font-black text-sm text-rose-700">
+                    </div>
+                    <div class="flex items-end md:col-span-3">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-circle"></i> Save & Generate Bill
+                        </button>
+                    </div>
+                </form>
+
+                ${renderBillsTable(moduleBills)}
+            `;
+        }
+
+        window.applyPassportCopyOption = function() {
+            const copySel = document.getElementById('bill-passport-copies');
+            const customInp = document.getElementById('bill-custom-copies');
+            if (!copySel) return;
+            const val = copySel.value;
+            if (val === 'custom') {
+                customInp.classList.remove('hidden');
+                customInp.focus();
+                return;
+            }
+            if (customInp) customInp.classList.add('hidden');
+            if (val === 'standard') {
+                autoFillItemRate();
+                return;
+            }
+            const copies = Number(val);
+            const sheets = Math.max(1, Math.ceil(copies / 8));
+            const copyRates = { 4: 80, 8: 100, 12: 140, 16: 160, 24: 220, 32: 280 };
+            const totalForCopies = copyRates[copies] || (sheets * 100);
+            document.getElementById('bill-qty').value = 1;
+            document.getElementById('bill-unit-rate').value = totalForCopies;
+            recalcBillTotal();
+        };
+
+        window.autoFillItemRate = function() {
+            const sel = document.getElementById('bill-item-select');
+            const opt = sel.options[sel.selectedIndex];
+            const rate = Number(opt.getAttribute('data-rate') || 0);
+            document.getElementById('bill-unit-rate').value = rate;
+            recalcBillTotal();
+        };
+
+        window.recalcBillTotal = function() {
+            const qty = Number(document.getElementById('bill-qty').value || 1);
+            const rate = Number(document.getElementById('bill-unit-rate').value || 0);
+            const disc = Number(document.getElementById('bill-discount')?.value || 0);
+            const total = qty * rate;
+            document.getElementById('bill-total').value = total;
+            document.getElementById('bill-advance').value = Math.max(0, total - disc);
+            recalcBillBalance();
+        };
+
+        window.recalcBillBalance = function() {
+            const total = Number(document.getElementById('bill-total').value || 0);
+            const disc = Number(document.getElementById('bill-discount')?.value || 0);
+            const adv = Number(document.getElementById('bill-advance').value || 0);
+            const netTotal = Math.max(0, total - disc);
+            document.getElementById('bill-balance').value = Math.max(0, netTotal - adv);
+        };
+
+        window.saveStandardBill = function(e, moduleName, hasStockLink) {
+            e.preventDefault();
+            playShutterSound();
+            const sel = document.getElementById('bill-item-select');
+            const itemIdx = Number(sel.value || 0);
+            const rateList = moduleName === 'Studio Work' ? appState.rates.studioPrints
+                           : moduleName === 'Photo Frame Work' ? appState.rates.photoFrames
+                           : appState.rates.b2bRates;
+            const selectedRateObj = rateList[itemIdx] || {};
+            let itemName = selectedRateObj.name || sel.options[sel.selectedIndex]?.getAttribute('data-name') || 'Work';
+            const qty = Number(document.getElementById('bill-qty').value || 1);
+            const unitRate = Number(document.getElementById('bill-unit-rate').value || 0);
+            const locationName = (document.getElementById('bill-location')?.value || 'நாமக்கல்').trim();
+            const grossTotal = Number(document.getElementById('bill-total').value || 0);
+            const discount = Number(document.getElementById('bill-discount')?.value || 0);
+            const netTotal = Math.max(0, grossTotal - discount);
+            const advance = Number(document.getElementById('bill-advance').value || 0);
+            const balance = Math.max(0, netTotal - advance);
+
+            let customCopyDeductions = null;
+            const copySel = document.getElementById('bill-passport-copies');
+            if (moduleName === 'Studio Work' && copySel && copySel.value !== 'standard') {
+                const copiesCount = copySel.value === 'custom'
+                    ? Math.max(1, Number(document.getElementById('bill-custom-copies')?.value || 8))
+                    : Number(copySel.value);
+                const sheetsNeeded = Math.max(1, Math.ceil(copiesCount / 8));
+                itemName = `Passport Size (${copiesCount} Copies)`;
+                customCopyDeductions = [
+                    { item: '4x6 Photo Paper', qty: sheetsNeeded },
+                    { item: 'Passport Cover', qty: qty }
+                ];
+            }
+
+            const deductionsApplied = [];
+            const activeDeductions = customCopyDeductions || selectedRateObj.stockDeductions;
+            if (hasStockLink && Array.isArray(activeDeductions)) {
+                activeDeductions.forEach(ded => {
+                    const stObj = appState.stock.find(s => s.name === ded.item);
+                    if (stObj) {
+                        const reduceBy = customCopyDeductions ? Number(ded.qty || 1) : (qty * Number(ded.qty || 1));
+                        stObj.qty = Math.max(0, Number(stObj.qty) - reduceBy);
+                        deductionsApplied.push(`${ded.item} (-${reduceBy})`);
+                    }
+                });
+            }
+
+            const newBill = {
+                id: `STM-${appState.activeYear}-${1001 + appState.bills.length}`,
+                date: new Date().toISOString().slice(0, 10),
+                createdAt: getFormattedDateTimeAMPM(new Date()),
+                module: moduleName,
+                customerName: document.getElementById('bill-cust-name').value.trim(),
+                phone: document.getElementById('bill-cust-phone').value.trim(),
+                location: locationName,
+                eventDate: '',
+                itemsDesc: `${itemName} x ${qty} (@ ₹${unitRate})`,
+                grossTotal,
+                discount,
+                total: netTotal,
+                advance,
+                balance,
+                notes: deductionsApplied.join(', ')
+            };
+
+            appState.bills.unshift(newBill);
+            saveStateToStorage();
+            const stockMsg = deductionsApplied.length > 0 ? ` | Stock Reduced: ${deductionsApplied.join(', ')}` : '';
+            showToast(`Bill ${newBill.id} Saved!${stockMsg}`, 'success');
+            navigateTo(currentModule);
+        };
+
+        // ==================== 3. EVENT & ALBUM MODULE ====================
+        function renderEventAlbumModule() {
+            const vp = document.getElementById('module-viewport');
+            const moduleBills = appState.bills.filter(b => b.module === 'Event & Album Work');
+
+            vp.innerHTML = `
+                ${getModuleHeaderBar('Event & Album Work', 'திருமணம் & சுப நிகழ்ச்சிகள் போட்டோ/வீடியோ & ஆல்பம் பில்லிங்', `printModuleReport('Event & Album Work')`)}
+                <form onsubmit="saveEventBill(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-rose-50/60 p-5 rounded-2xl border border-rose-200 mb-6">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Customer / Couple Name *</label>
+                        <input type="text" id="ev-cust-name" required placeholder="மணமக்கள் / வாடிக்கையாளர் பெயர்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">WhatsApp Mobile Number *</label>
+                        <input type="tel" id="ev-cust-phone" required placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Function / Event Date (For Wishes) *</label>
+                        <input type="date" id="ev-date" required value="${new Date().toISOString().slice(0, 10)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Event Type / நிகழ்ச்சி வகை *</label>
+                        <select id="ev-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+                            ${appState.rates.eventTypes.map(ev => `<option value="${ev}">${ev}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Album Size & Quality *</label>
+                        <select id="ev-album" onchange="calcEventEstimate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+                            ${appState.rates.albumTypes.map(al => `<option value="${al.name}" data-rate="${al.rate}">${al.name}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Album Sheets Qty (ஷீட் எண்ணிக்கை)</label>
+                        <input type="number" id="ev-sheets" value="40" min="1" oninput="calcEventEstimate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Per Sheet Rate (₹) (தனி ரேட் மாற்ற)</label>
+                        <input type="number" id="ev-sheet-rate" value="${appState.rates.albumTypes[0]?.rate || 350}" oninput="calcEventEstimate()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-300 bg-sky-50/40 font-black text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Coverage / Video Package (₹)</label>
+                        <input type="number" id="ev-pkg-rate" value="15000" oninput="calcEventEstimate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-indigo-800 mb-1">Shooting Location / எந்த ஊர் & மண்டபம் *</label>
+                        <input type="text" id="ev-location" required placeholder="எ.கா: நாமக்கல் / சேலம் / திருச்சி மண்டபம்" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-indigo-300 bg-indigo-50/40 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Gross Package Amount (₹) *</label>
+                        <input type="number" id="ev-total" required value="29000" oninput="calcEventBal()" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 font-black text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Discount / தள்ளுபடி (₹)</label>
+                        <input type="number" id="ev-discount" value="0" min="0" oninput="calcEventBal()" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/50 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Advance Received (₹) *</label>
+                        <input type="number" id="ev-advance" required value="10000" oninput="calcEventBal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Balance Due (₹)</label>
+                        <input type="number" id="ev-balance" value="19000" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-rose-100 border border-rose-300 font-black text-sm text-rose-800">
+                    </div>
+                    <div class="flex items-end md:col-span-3">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-plus"></i> Save Event Booking
+                        </button>
+                    </div>
+                </form>
+
+                ${renderBillsTable(moduleBills)}
+            `;
+        }
+
+        window.calcEventEstimate = function() {
+            const sel = document.getElementById('ev-album');
+            const optRate = Number(sel?.options[sel.selectedIndex]?.getAttribute('data-rate') || 0);
+            const rateInp = document.getElementById('ev-sheet-rate');
+            if (document.activeElement === sel && rateInp) {
+                rateInp.value = optRate;
+            }
+            const sheets = Number(document.getElementById('ev-sheets')?.value || 0);
+            const sRate = Number(rateInp?.value || optRate);
+            const pkg = Number(document.getElementById('ev-pkg-rate')?.value || 0);
+            document.getElementById('ev-total').value = (sheets * sRate) + pkg;
+            calcEventBal();
+        };
+
+        window.calcEventBal = function() {
+            const t = Number(document.getElementById('ev-total').value || 0);
+            const disc = Number(document.getElementById('ev-discount')?.value || 0);
+            const a = Number(document.getElementById('ev-advance').value || 0);
+            const net = Math.max(0, t - disc);
+            document.getElementById('ev-balance').value = Math.max(0, net - a);
+        };
+
+        window.saveEventBill = function(e) {
+            e.preventDefault();
+            playShutterSound();
+            const grossTotal = Number(document.getElementById('ev-total').value || 0);
+            const discount = Number(document.getElementById('ev-discount')?.value || 0);
+            const total = Math.max(0, grossTotal - discount);
+            const advance = Number(document.getElementById('ev-advance').value || 0);
+            const evType = document.getElementById('ev-type').value;
+            const alType = document.getElementById('ev-album').value;
+            const sheets = Number(document.getElementById('ev-sheets')?.value || 0);
+            const sRate = Number(document.getElementById('ev-sheet-rate')?.value || 0);
+            const locationName = (document.getElementById('ev-location')?.value || '').trim();
+
+            const newBill = {
+                id: `STM-${appState.activeYear}-${1001 + appState.bills.length}`,
+                date: new Date().toISOString().slice(0, 10),
+                createdAt: getFormattedDateTimeAMPM(new Date()),
+                module: 'Event & Album Work',
+                customerName: document.getElementById('ev-cust-name').value.trim(),
+                phone: document.getElementById('ev-cust-phone').value.trim(),
+                location: locationName,
+                eventDate: document.getElementById('ev-date').value,
+                itemsDesc: `${evType} | ${alType} (${sheets} Sheets @ ₹${sRate})`,
+                grossTotal,
+                discount,
+                total,
+                advance,
+                balance: Math.max(0, total - advance),
+                notes: ''
+            };
+
+            appState.bills.unshift(newBill);
+            saveStateToStorage();
+            showToast(`Event Booking ${newBill.id} Saved!`, 'success');
+            navigateTo('events');
+        };
+
+        // ==================== 5. QUOTATION & 10% LATE FEE AGREEMENT ====================
+        function renderQuotationModule() {
+            const vp = document.getElementById('module-viewport');
+            tempQuotationPhoto = '';
+
+            vp.innerHTML = `
+                ${getModuleHeaderBar('Quotation & 10% Agreement Copy', 'வாடிக்கையாளர் புகைப்படம் & மாதத்திற்கு 10% தாமதக் கட்டண ஒப்பந்த நகல்', `printQuotationList()`)}
+                <form onsubmit="saveQuotationRecord(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-emerald-50/70 p-5 rounded-2xl border border-emerald-200 mb-6">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Customer Full Name *</label>
+                        <input type="text" id="qt-name" required placeholder="வாடிக்கையாளர் முழுப் பெயர்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Phone / WhatsApp *</label>
+                        <input type="tel" id="qt-phone" required placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Event Date & Venue *</label>
+                        <input type="text" id="qt-venue" required placeholder="தேதி & மண்டபம் முகவரி" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-black text-slate-700 mb-1">Package Details (Photography, Videography, Drone, LED, Album) *</label>
+                        <textarea id="qt-details" rows="2" required placeholder="எ.கா: Traditional Photo + Video, Candid Photo, 4K Drone, 12x36 50 Sheets Album, 2 Big Frames" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-bold text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Customer Photo (For Agreement Copy)</label>
+                        <button type="button" onclick="document.getElementById('quotation-photo-input').click()" class="w-full py-2.5 px-3 rounded-xl bg-white border-2 border-dashed border-emerald-400 text-emerald-800 font-extrabold text-xs flex items-center justify-center gap-2 hover:bg-emerald-50">
+                            <i class="fa-solid fa-camera"></i> <span id="qt-photo-status">Upload Customer Photo</span>
+                        </button>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Total Package Quotation (₹) *</label>
+                        <input type="number" id="qt-total" required value="65000" oninput="calcQuoteBal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-black text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Discount / தள்ளுபடி (₹)</label>
+                        <input type="number" id="qt-discount" value="0" min="0" oninput="calcQuoteBal()" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Booking Advance (₹) *</label>
+                        <input type="number" id="qt-advance" required value="20000" oninput="calcQuoteBal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Balance Payable (₹)</label>
+                        <input type="number" id="qt-balance" readonly value="45000" class="w-full px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 font-black text-sm text-rose-700">
+                    </div>
+                    <div class="flex items-end md:col-span-2">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-contract"></i> Save & Print 10% Agreement
+                        </button>
+                    </div>
+                </form>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase">
+                                <th class="p-3">Quote ID</th>
+                                <th class="p-3">Customer</th>
+                                <th class="p-3">Venue & Package</th>
+                                <th class="p-3">Total / Adv</th>
+                                <th class="p-3 text-right">Agreement Print / Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm font-bold">
+                            ${appState.quotations.length === 0
+                                ? `<tr><td colspan="5" class="p-6 text-center text-slate-500">இதுவரை கொட்டேஷன் பதிவு செய்யப்படவில்லை.</td></tr>`
+                                : appState.quotations.map((q, idx) => `
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-black text-emerald-700">${q.id}</td>
+                                        <td class="p-3">
+                                            <div class="flex items-center gap-2">
+                                                ${q.photo ? `<img src="${q.photo}" class="w-10 h-10 rounded-full object-cover border border-emerald-400">` : ''}
+                                                <div>
+                                                    <div>${q.name}</div>
+                                                    <div class="text-xs text-slate-500">${q.phone}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-3 text-xs">${q.venue}<br><span class="text-slate-500">${q.details}</span></td>
+                                        <td class="p-3">₹${q.total} / <span class="text-emerald-600">Adv ₹${q.advance}</span></td>
+                                        <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                                            <button onclick="openEditQuotationModal(${idx})" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-black"><i class="fa-solid fa-pen"></i> Edit</button>
+                                            <button onclick="printSingleQuotation(${idx})" class="px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-black"><i class="fa-solid fa-print"></i> Print</button>
+                                            <button onclick="deleteQuotation(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-black"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        window.openEditQuotationModal = function(idx) {
+            const q = appState.quotations[idx];
+            if (!q) return;
+            showModal(`Edit Quotation (${q.id})`, `
+                <form onsubmit="saveEditedQuotation(event, ${idx})" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Customer Name</label>
+                        <input type="text" id="eq-name" value="${q.name}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Phone</label>
+                            <input type="tel" id="eq-phone" value="${q.phone}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Venue & Date</label>
+                            <input type="text" id="eq-venue" value="${q.venue}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Package Details</label>
+                        <textarea id="eq-details" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">${q.details}</textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Total Amount (₹)</label>
+                            <input type="number" id="eq-total" value="${q.total}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-black text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Advance Paid (₹)</label>
+                            <input type="number" id="eq-advance" value="${q.advance}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 font-bold text-xs">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">Save Changes</button>
+                    </div>
+                </form>
+            `);
+        };
+
+        window.saveEditedQuotation = function(e, idx) {
+            e.preventDefault();
+            playShutterSound();
+            const q = appState.quotations[idx];
+            q.name = document.getElementById('eq-name').value.trim();
+            q.phone = document.getElementById('eq-phone').value.trim();
+            q.venue = document.getElementById('eq-venue').value.trim();
+            q.details = document.getElementById('eq-details').value.trim();
+            q.total = Number(document.getElementById('eq-total').value || 0);
+            q.advance = Number(document.getElementById('eq-advance').value || 0);
+            saveStateToStorage();
+            closeModal();
+            renderQuotationModule();
+            showToast('Quotation Updated!', 'success');
+        };
+
+        window.handleQuotationPhotoUpload = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                tempQuotationPhoto = ev.target.result;
+                const st = document.getElementById('qt-photo-status');
+                if (st) st.textContent = 'Photo Attached ✓';
+                showToast('Customer Photo Attached!', 'success');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.calcQuoteBal = function() {
+            const t = Number(document.getElementById('qt-total')?.value || 0);
+            const d = Number(document.getElementById('qt-discount')?.value || 0);
+            const a = Number(document.getElementById('qt-advance')?.value || 0);
+            const balEl = document.getElementById('qt-balance');
+            if (balEl) balEl.value = Math.max(0, (t - d) - a);
+        };
+
+        window.saveQuotationRecord = function(e) {
+            e.preventDefault();
+            playShutterSound();
+            const grossTotal = Number(document.getElementById('qt-total').value || 0);
+            const discount = Number(document.getElementById('qt-discount')?.value || 0);
+            const netTotal = Math.max(0, grossTotal - discount);
+            const advance = Number(document.getElementById('qt-advance').value || 0);
+            const qObj = {
+                id: `QT-${appState.activeYear}-${501 + appState.quotations.length}`,
+                date: new Date().toISOString().slice(0, 10),
+                createdAt: getFormattedDateTimeAMPM(new Date()),
+                name: document.getElementById('qt-name').value.trim(),
+                phone: document.getElementById('qt-phone').value.trim(),
+                venue: document.getElementById('qt-venue').value.trim(),
+                details: document.getElementById('qt-details').value.trim(),
+                grossTotal,
+                discount,
+                total: netTotal,
+                advance,
+                balance: Math.max(0, netTotal - advance),
+                photo: tempQuotationPhoto
+            };
+            appState.quotations.unshift(qObj);
+            saveStateToStorage();
+            showToast('Quotation & 10% Agreement Saved!', 'success');
+            renderQuotationModule();
+            printSingleQuotation(0);
+        };
+
+        window.deleteQuotation = function(idx) {
+            appState.quotations.splice(idx, 1);
+            saveStateToStorage();
+            renderQuotationModule();
+        };
+
+        // ==================== 6. CUSTOMERS, SETTLE BALANCE & ANNIVERSARY WISHES ====================
+        function renderCustomersModule() {
+            const vp = document.getElementById('module-viewport');
+            vp.innerHTML = `
+                ${getModuleHeaderBar('Customers, Balance Settle & Anniversary Wishes', 'வாடிக்கையாளர் பாக்கி வசூல் & திருமண/பிறந்தநாள் WhatsApp வாழ்த்து', `printCustomerRecords()`)}
+                ${renderBillsTable(appState.bills, true)}
+            `;
+        }
+
+        window.settleBillBalance = function(billId) {
+            playShutterSound();
+            const b = appState.bills.find(x => x.id === billId);
+            if (!b) return;
+            b.advance = Number(b.total);
+            b.balance = 0;
+            saveStateToStorage();
+            showToast(`Bill ${billId} Full Balance Settled!`, 'success');
+            navigateTo(currentModule || 'customers');
+        };
+
+        window.sendWhatsAppWish = function(name, phone, eventDesc) {
+            playShutterSound();
+            const cleanPhone = phone.replace(/\D/g, '');
+            const fullPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+            const msg = encodeURIComponent(
+                `வணக்கம் ${name}! 🎉💐\n\n` +
+                `உங்கள் இனிய நன்னாளில் (*${eventDesc || 'சிறப்பு தினம்'}*) எங்களின் மனமார்ந்த நல்வாழ்த்துக்கள்! என்றும் மகிழ்ச்சியுடனும் நலமுடனும் வாழ வாழ்த்துகிறோம்.\n\n` +
+                `அன்புடன்,\n*SRIEETHULASIMEDIA (ஸ்ரீ துளசி மீடியா)*\nநாமக்கல் • ${appState.studioProfile.phone}\nInstagram / Facebook / YouTube: ${appState.studioProfile.socialHandle}`
+            );
+            window.open(`https://wa.me/${fullPhone}?text=${msg}`, '_blank');
+        };
+
+        // ==================== 7. STOCK REPORT ====================
+        function renderStockModule() {
+            const vp = document.getElementById('module-viewport');
+            vp.innerHTML = `
+                ${getModuleHeaderBar('Stock Report & Inventory', 'பேப்பர், பாஸ்போர்ட் கவர், பிரேம் & லேமினேஷன் இருப்பு மேலாண்மை', `printStockReport()`)}
+                <form onsubmit="addNewStockItem(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3 bg-cyan-50/70 p-4 rounded-2xl border border-cyan-200 mb-6">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">New Item Name *</label>
+                        <input type="text" id="new-st-name" required placeholder="எ.கா: 5x7 Photo Paper" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Category</label>
+                        <select id="new-st-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+                            <option>Paper</option>
+                            <option>Cover</option>
+                            <option>Frame</option>
+                            <option>Lamination</option>
+                            <option>Album / Box</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Opening Qty *</label>
+                        <input type="number" id="new-st-qty" required min="0" value="100" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Unit</label>
+                        <input type="text" id="new-st-unit" required value="Sheets" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-black text-sm shadow">
+                            + Add New Stock Item
+                        </button>
+                    </div>
+                </form>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase">
+                                <th class="p-3">Item Name</th>
+                                <th class="p-3">Category</th>
+                                <th class="p-3">Available Stock</th>
+                                <th class="p-3">Status</th>
+                                <th class="p-3 text-right">Quick Add / Edit / Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm font-bold">
+                            ${appState.stock.map((s, idx) => {
+                                const isLow = Number(s.qty) <= Number(s.minAlert);
+                                return `
+                                <tr class="${isLow ? 'bg-rose-50' : 'hover:bg-slate-50'}">
+                                    <td class="p-3 font-black text-slate-900">${s.name}</td>
+                                    <td class="p-3 text-slate-600">${s.category}</td>
+                                    <td class="p-3 text-base font-black ${isLow ? 'text-rose-600' : 'text-emerald-700'}">${s.qty} ${s.unit}</td>
+                                    <td class="p-3">
+                                        ${isLow
+                                            ? `<span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-xs font-black">LOW STOCK!</span>`
+                                            : `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">Available</span>`
+                                        }
+                                    </td>
+                                    <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                                        <button onclick="addStockQty(${idx}, 10)" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-black">+10</button>
+                                        <button onclick="addStockQty(${idx}, 50)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">+50</button>
+                                        <button onclick="openEditStockModal(${idx})" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-black"><i class="fa-solid fa-pen"></i> Edit</button>
+                                        <button onclick="deleteStockItem(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-black"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        window.addNewStockItem = function(e) {
+            e.preventDefault();
+            playShutterSound();
+            appState.stock.push({
+                id: 'st-' + Date.now(),
+                name: document.getElementById('new-st-name').value.trim(),
+                category: document.getElementById('new-st-cat').value,
+                qty: Number(document.getElementById('new-st-qty').value || 0),
+                minAlert: 15,
+                unit: document.getElementById('new-st-unit').value.trim() || 'Nos'
+            });
+            saveStateToStorage();
+            renderStockModule();
+            showToast('New Stock Item Added!', 'success');
+        };
+
+        window.openEditStockModal = function(idx) {
+            const s = appState.stock[idx];
+            if (!s) return;
+            showModal(`Edit Stock (${s.name})`, `
+                <form onsubmit="saveEditedStock(event, ${idx})" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Item Name</label>
+                        <input type="text" id="es-name" value="${s.name}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Current Stock Quantity</label>
+                            <input type="number" id="es-qty" value="${s.qty}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-black text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Low Stock Alert Limit</label>
+                            <input type="number" id="es-min" value="${s.minAlert}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 font-bold text-xs">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">Update Stock</button>
+                    </div>
+                </form>
+            `);
+        };
+
+        window.saveEditedStock = function(e, idx) {
+            e.preventDefault();
+            playShutterSound();
+            appState.stock[idx].name = document.getElementById('es-name').value.trim();
+            appState.stock[idx].qty = Number(document.getElementById('es-qty').value || 0);
+            appState.stock[idx].minAlert = Number(document.getElementById('es-min').value || 5);
+            saveStateToStorage();
+            closeModal();
+            renderStockModule();
+            showToast('Stock Updated!', 'success');
+        };
+
+        window.deleteStockItem = function(idx) {
+            appState.stock.splice(idx, 1);
+            saveStateToStorage();
+            renderStockModule();
+            showToast('Stock Item Deleted', 'info');
+        };
+
+        window.addStockQty = function(idx, amount) {
+            playShutterSound();
+            if (!appState.stock[idx]) return;
+            appState.stock[idx].qty = Number(appState.stock[idx].qty || 0) + amount;
+            saveStateToStorage();
+            renderStockModule();
+            showToast(`Added +${amount} to ${appState.stock[idx].name}`, 'success');
+        };
+
+        // ==================== 8. ACCOUNTS & BALANCE SHEET ====================
+        function renderAccountsModule() {
+            const vp = document.getElementById('module-viewport');
+            const totalBilled = appState.bills.reduce((s, b) => s + Number(b.total || 0), 0);
+            const totalReceived = appState.bills.reduce((s, b) => s + Number(b.advance || 0), 0);
+            const totalPending = appState.bills.reduce((s, b) => s + Number(b.balance || 0), 0);
+            const totalExpense = appState.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+            const netCash = totalReceived - totalExpense;
+
+            const modulesList = ['Studio Work', 'Photo Frame Work', 'Event & Album Work', 'Other Studio B2B Work'];
+            const deptBreakdown = modulesList.map(m => {
+                const mBills = appState.bills.filter(b => b.module === m);
+                return {
+                    name: m,
+                    count: mBills.length,
+                    billed: mBills.reduce((s, b) => s + Number(b.total || 0), 0),
+                    paid: mBills.reduce((s, b) => s + Number(b.advance || 0), 0),
+                    due: mBills.reduce((s, b) => s + Number(b.balance || 0), 0)
+                };
+            });
+
+            vp.innerHTML = `
+                ${getModuleHeaderBar('Accounts & Complete Balance Sheet', 'பிரிவு வாரியான மொத்த வரவு - செலவு கணக்கு & நிகர இருப்பு அறிக்கை', `printBalanceSheet()`)}
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+                        <div class="text-xs font-black text-blue-700">Total Billed</div>
+                        <div class="text-xl font-black text-slate-900 mt-1">₹${totalBilled.toLocaleString()}</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <div class="text-xs font-black text-emerald-700">Cash Received</div>
+                        <div class="text-xl font-black text-emerald-800 mt-1">₹${totalReceived.toLocaleString()}</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="text-xs font-black text-amber-700">Pending Due</div>
+                        <div class="text-xl font-black text-amber-800 mt-1">₹${totalPending.toLocaleString()}</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                        <div class="text-xs font-black text-rose-700">Total Expenses</div>
+                        <div class="text-xl font-black text-rose-700 mt-1">₹${totalExpense.toLocaleString()}</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-600 text-white shadow-lg">
+                        <div class="text-xs font-black text-indigo-100">Net Cash In-Hand</div>
+                        <div class="text-xl font-black mt-1">₹${netCash.toLocaleString()}</div>
+                    </div>
+                </div>
+
+                <div class="mb-6 overflow-x-auto rounded-2xl border border-indigo-200 bg-indigo-50/40">
+                    <div class="px-4 py-2.5 bg-indigo-900 text-white font-black text-xs uppercase">Department-Wise Consolidated Revenue (பிரிவு வாரியான மொத்த கணக்கு)</div>
+                    <table class="w-full text-left border-collapse text-sm font-bold">
+                        <thead>
+                            <tr class="bg-indigo-100 text-indigo-950 text-xs">
+                                <th class="p-3">Department / பிரிவு</th>
+                                <th class="p-3">Bills Count</th>
+                                <th class="p-3">Total Billed</th>
+                                <th class="p-3">Cash Received</th>
+                                <th class="p-3">Pending Due</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-indigo-100">
+                            ${deptBreakdown.map(d => `
+                                <tr>
+                                    <td class="p-3 font-black text-slate-900">${d.name}</td>
+                                    <td class="p-3">${d.count}</td>
+                                    <td class="p-3">₹${d.billed.toLocaleString()}</td>
+                                    <td class="p-3 text-emerald-700">₹${d.paid.toLocaleString()}</td>
+                                    <td class="p-3 text-rose-600">₹${d.due.toLocaleString()}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <form onsubmit="addExpenseRecord(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Expense Category</label>
+                        <select id="exp-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+                            <option>Lab / Album Printing</option>
+                            <option>Shop Rent & EB Bill</option>
+                            <option>Staff Salary & Bata</option>
+                            <option>Camera / Equipment Service</option>
+                            <option>Other Studio Expense</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Description *</label>
+                        <input type="text" id="exp-desc" required placeholder="செலவு விவரம்" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Amount (₹) *</label>
+                        <input type="number" id="exp-amt" required min="1" placeholder="500" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-sm shadow">
+                            + Add Expense
+                        </button>
+                    </div>
+                </form>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase">
+                                <th class="p-3">Date</th>
+                                <th class="p-3">Category</th>
+                                <th class="p-3">Description</th>
+                                <th class="p-3">Amount</th>
+                                <th class="p-3 text-right">Edit / Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm font-bold">
+                            ${appState.expenses.map((ex, idx) => `
+                                <tr>
+                                    <td class="p-3">${ex.date}</td>
+                                    <td class="p-3">${ex.category}</td>
+                                    <td class="p-3">${ex.description}</td>
+                                    <td class="p-3 text-rose-600 font-black">₹${ex.amount}</td>
+                                    <td class="p-3 text-right space-x-1">
+                                        <button onclick="openEditExpenseModal(${idx})" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-black"><i class="fa-solid fa-pen"></i> Edit</button>
+                                        <button onclick="deleteExpense(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        window.openEditExpenseModal = function(idx) {
+            const ex = appState.expenses[idx];
+            if (!ex) return;
+            showModal('Edit Expense Record', `
+                <form onsubmit="saveEditedExpense(event, ${idx})" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Description</label>
+                        <input type="text" id="eex-desc" value="${ex.description}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Amount (₹)</label>
+                        <input type="number" id="eex-amt" value="${ex.amount}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-black text-sm">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 font-bold text-xs">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">Update Expense</button>
+                    </div>
+                </form>
+            `);
+        };
+
+        window.saveEditedExpense = function(e, idx) {
+            e.preventDefault();
+            playShutterSound();
+            appState.expenses[idx].description = document.getElementById('eex-desc').value.trim();
+            appState.expenses[idx].amount = Number(document.getElementById('eex-amt').value || 0);
+            saveStateToStorage();
+            closeModal();
+            renderAccountsModule();
+            showToast('Expense Updated!', 'success');
+        };
+
+        window.deleteExpense = function(idx) {
+            appState.expenses.splice(idx, 1);
+            saveStateToStorage();
+            renderAccountsModule();
+        };
+
+        window.addExpenseRecord = function(e) {
+            e.preventDefault();
+            playShutterSound();
+            appState.expenses.unshift({
+                id: 'EXP-' + (101 + appState.expenses.length),
+                date: new Date().toISOString().slice(0, 10),
+                category: document.getElementById('exp-cat').value,
+                description: document.getElementById('exp-desc').value.trim(),
+                amount: Number(document.getElementById('exp-amt').value || 0)
+            });
+            saveStateToStorage();
+            renderAccountsModule();
+            showToast('Expense Added!', 'success');
+        };
+
+        // ==================== 9. RATE CARD MASTER ====================
+        function renderRateCardModule() {
+            const vp = document.getElementById('module-viewport');
+            vp.innerHTML = `
+                ${getModuleHeaderBar('Rate Card & Events Master', 'ஸ்டுடியோ வேலைகளின் விலைப்பட்டியல் சேர்த்தல், திருத்தம் & நீக்கம்', `printRateCard()`)}
+                <form onsubmit="addNewRateMasterItem(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-amber-50 p-4 rounded-2xl border border-amber-200 mb-6">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Category</label>
+                        <select id="rm-group" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm bg-white">
+                            <option value="studioPrints">Studio Work Print</option>
+                            <option value="photoFrames">Photo Frame Work</option>
+                            <option value="albumTypes">Album Per-Sheet</option>
+                            <option value="b2bRates">Other Studio B2B</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">New Work / Item Name *</label>
+                        <input type="text" id="rm-name" required placeholder="எ.கா: Mini Album 8x12" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Rate (₹) *</label>
+                        <input type="number" id="rm-rate" required min="1" value="200" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-black text-sm">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black text-sm shadow">
+                            + Add New Rate Item
+                        </button>
+                    </div>
+                </form>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <h3 class="font-black text-base text-slate-900 mb-3">Studio Print Rates (₹)</h3>
+                        ${appState.rates.studioPrints.map((item, idx) => `
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <input type="text" value="${item.name}" onchange="updateMasterRateName('studioPrints', ${idx}, this.value)" class="text-xs font-bold text-slate-800 flex-1 px-2 py-1 rounded-lg border border-slate-200 bg-white">
+                                <input type="number" value="${item.rate}" onchange="updateMasterRate('studioPrints', ${idx}, this.value)" class="w-20 px-2 py-1 rounded-lg border border-slate-300 font-black text-sm text-right">
+                                <button onclick="deleteMasterRate('studioPrints', ${idx})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <h3 class="font-black text-base text-slate-900 mb-3">Photo Frame Rates (₹)</h3>
+                        ${appState.rates.photoFrames.map((item, idx) => `
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <input type="text" value="${item.name}" onchange="updateMasterRateName('photoFrames', ${idx}, this.value)" class="text-xs font-bold text-slate-800 flex-1 px-2 py-1 rounded-lg border border-slate-200 bg-white">
+                                <input type="number" value="${item.rate}" onchange="updateMasterRate('photoFrames', ${idx}, this.value)" class="w-20 px-2 py-1 rounded-lg border border-slate-300 font-black text-sm text-right">
+                                <button onclick="deleteMasterRate('photoFrames', ${idx})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <h3 class="font-black text-base text-slate-900 mb-3">Album Per-Sheet Rates (₹)</h3>
+                        ${appState.rates.albumTypes.map((item, idx) => `
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <input type="text" value="${item.name}" onchange="updateMasterRateName('albumTypes', ${idx}, this.value)" class="text-xs font-bold text-slate-800 flex-1 px-2 py-1 rounded-lg border border-slate-200 bg-white">
+                                <input type="number" value="${item.rate}" onchange="updateMasterRate('albumTypes', ${idx}, this.value)" class="w-20 px-2 py-1 rounded-lg border border-slate-300 font-black text-sm text-right">
+                                <button onclick="deleteMasterRate('albumTypes', ${idx})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <h3 class="font-black text-base text-slate-900 mb-3">Other Studio B2B Rates (₹)</h3>
+                        ${appState.rates.b2bRates.map((item, idx) => `
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <input type="text" value="${item.name}" onchange="updateMasterRateName('b2bRates', ${idx}, this.value)" class="text-xs font-bold text-slate-800 flex-1 px-2 py-1 rounded-lg border border-slate-200 bg-white">
+                                <input type="number" value="${item.rate}" onchange="updateMasterRate('b2bRates', ${idx}, this.value)" class="w-20 px-2 py-1 rounded-lg border border-slate-300 font-black text-sm text-right">
+                                <button onclick="deleteMasterRate('b2bRates', ${idx})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        window.addNewRateMasterItem = function(e) {
+            e.preventDefault();
+            playShutterSound();
+            const group = document.getElementById('rm-group').value;
+            const name = document.getElementById('rm-name').value.trim();
+            const rate = Number(document.getElementById('rm-rate').value || 0);
+            appState.rates[group].push({ id: 'rm-' + Date.now(), name, rate, stockDeductions: [] });
+            saveStateToStorage();
+            renderRateCardModule();
+            showToast('New Rate Item Added!', 'success');
+        };
+
+        window.deleteMasterRate = function(group, idx) {
+            appState.rates[group].splice(idx, 1);
+            saveStateToStorage();
+            renderRateCardModule();
+            showToast('Rate Item Deleted', 'info');
+        };
+
+        window.updateMasterRateName = function(group, idx, newName) {
+            if (!appState.rates[group] || !appState.rates[group][idx]) return;
+            appState.rates[group][idx].name = newName.trim();
+            saveStateToStorage();
+            showToast('Item Name Updated!', 'success');
+        };
+
+        window.updateMasterRate = function(group, idx, newVal) {
+            if (!appState.rates[group] || !appState.rates[group][idx]) return;
+            appState.rates[group][idx].rate = Number(newVal || 0);
+            saveStateToStorage();
+            showToast('Rate Updated!', 'success');
+        };
+
+        // ==================== SHARED BILLS TABLE & ACTIONS ====================
+        function renderBillsTable(billsList, showWishBtn = false) {
+            return `
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase">
+                                <th class="p-3">Bill ID / Date</th>
+                                <th class="p-3">Customer</th>
+                                <th class="p-3">Work Details</th>
+                                <th class="p-3">Total / Paid / Bal</th>
+                                <th class="p-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm font-bold">
+                            ${billsList.length === 0
+                                ? `<tr><td colspan="5" class="p-6 text-center text-slate-500">பதிவுகள் எதுவும் இல்லை (No Records Found).</td></tr>`
+                                : billsList.map(b => `
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3">
+                                            <div class="font-black text-slate-900">${b.id}</div>
+                                            <div class="text-[11px] font-bold text-slate-500">${b.createdAt || b.date}</div>
+                                        </td>
+                                        <td class="p-3">
+                                            <div>${b.customerName}</div>
+                                            <div class="text-xs text-slate-500">${b.phone}</div>
+                                            ${b.location ? `<div class="text-[11px] font-black text-indigo-700 mt-0.5"><i class="fa-solid fa-location-dot"></i> ${b.location}</div>` : ''}
+                                        </td>
+                                        <td class="p-3 text-xs">
+                                            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-extrabold">${b.module}</span>
+                                            <div class="mt-1">${b.itemsDesc}</div>
+                                        </td>
+                                        <td class="p-3 text-xs">
+                                            ${Number(b.discount) > 0 ? `<div class="text-slate-500">Gross: ₹${b.grossTotal || (Number(b.total) + Number(b.discount))} | <span class="text-amber-700">Disc: -₹${b.discount}</span></div>` : ''}
+                                            <div>Total: <b>₹${b.total}</b></div>
+                                            <div class="text-emerald-700">Adv/Paid: ₹${b.advance}</div>
+                                            ${Number(b.balance) > 0
+                                                ? `<div class="text-rose-600 font-black">Bal: ₹${b.balance}</div>`
+                                                : `<div class="text-emerald-600 font-black">PAID FULL</div>`
+                                            }
+                                        </td>
+                                        <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                                            ${Number(b.balance) > 0 ? `<button onclick="settleBillBalance('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black">Settle</button>` : ''}
+                                            ${showWishBtn ? `<button onclick="sendWhatsAppWish('${b.customerName.replace(/'/g, '')}', '${b.phone}', '${b.itemsDesc.replace(/'/g, '')}')" class="px-2.5 py-1.5 rounded-lg bg-green-600 text-white text-xs font-black"><i class="fa-brands fa-whatsapp"></i> Wish</button>` : ''}
+                                            <button onclick="openEditBillModal('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-black"><i class="fa-solid fa-pen"></i> Edit</button>
+                                            <button onclick="printSingleInvoice('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-black"><i class="fa-solid fa-print"></i> Bill</button>
+                                            <button onclick="deleteBillRecord('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-black"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        window.openEditBillModal = function(billId) {
+            const b = appState.bills.find(x => x.id === billId);
+            if (!b) return;
+            const grossVal = b.grossTotal || (Number(b.total || 0) + Number(b.discount || 0));
+            showModal(`Edit Bill / Record (${b.id})`, `
+                <form onsubmit="saveEditedBill(event, '${b.id}')" class="space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Customer Name</label>
+                            <input type="text" id="eb-name" value="${b.customerName}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Phone Number</label>
+                            <input type="tel" id="eb-phone" value="${b.phone}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-indigo-800 mb-1">Location / எந்த ஊர் (Shooting Place)</label>
+                        <input type="text" id="eb-loc" value="${b.location || ''}" placeholder="ஊர் / மண்டபம் பெயர்" class="w-full px-3 py-2 rounded-xl border border-indigo-300 font-bold text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 mb-1">Work / Items Description</label>
+                        <input type="text" id="eb-desc" value="${b.itemsDesc}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Gross Amount (₹)</label>
+                            <input type="number" id="eb-total" value="${grossVal}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-black text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Discount (₹)</label>
+                            <input type="number" id="eb-disc" value="${b.discount || 0}" class="w-full px-3 py-2 rounded-xl border border-amber-300 font-bold text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-700 mb-1">Advance / Paid (₹)</label>
+                            <input type="number" id="eb-adv" value="${b.advance}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 font-bold text-xs">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">Save Changes</button>
+                    </div>
+                </form>
+            `);
+        };
+
+        window.saveEditedBill = function(e, billId) {
+            e.preventDefault();
+            playShutterSound();
+            const b = appState.bills.find(x => x.id === billId);
+            if (!b) return;
+            b.customerName = document.getElementById('eb-name').value.trim();
+            b.phone = document.getElementById('eb-phone').value.trim();
+            b.location = document.getElementById('eb-loc').value.trim();
+            b.itemsDesc = document.getElementById('eb-desc').value.trim();
+            const gross = Number(document.getElementById('eb-total').value || 0);
+            const disc = Number(document.getElementById('eb-disc').value || 0);
+            b.grossTotal = gross;
+            b.discount = disc;
+            b.total = Math.max(0, gross - disc);
+            b.advance = Number(document.getElementById('eb-adv').value || 0);
+            b.balance = Math.max(0, b.total - b.advance);
+            saveStateToStorage();
+            closeModal();
+            navigateTo(currentModule || 'customers');
+            showToast(`Bill ${billId} Updated!`, 'success');
+        };
+
+        window.deleteBillRecord = function(billId) {
+            playShutterSound();
+            const idx = appState.bills.findIndex(x => x.id === billId);
+            if (idx === -1) return;
+            appState.bills.splice(idx, 1);
+            saveStateToStorage();
+            navigateTo(currentModule || 'customers');
+            showToast(`Bill ${billId} Deleted`, 'info');
+        };
+
+        // ==================== A4 PRINT FUNCTIONS (LOGO ON RIGHT SIDE) ====================
+        function getPrintHeaderHTML(docTitle) {
+            const printedAt = getFormattedDateTimeAMPM(new Date());
+            return `
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #0f172a; padding-bottom:12px; margin-bottom:18px;">
+                    <div style="text-align:left;">
+                        <h1 style="font-size:26px; font-weight:900; margin:0; color:#0f172a; letter-spacing:1px;">${appState.studioProfile.nameEn}</h1>
+                        <div style="font-size:15px; font-weight:800; color:#b45309; margin-top:2px;">${appState.studioProfile.nameTa}</div>
+                        <div style="font-size:12px; font-weight:700; color:#334155; margin-top:4px;">${appState.studioProfile.address}</div>
+                        <div style="font-size:12px; font-weight:800; color:#0f172a; margin-top:3px;">Phone: ${appState.studioProfile.phone} | Email: ${appState.studioProfile.email}</div>
+                        <div style="font-size:12px; font-weight:800; color:#1d4ed8; margin-top:2px;">Instagram / Facebook / YouTube: ${appState.studioProfile.socialHandle}</div>
+                        <div style="display:inline-block; margin-top:8px; padding:4px 12px; background:#0f172a; color:#ffffff; font-size:12px; font-weight:900; border-radius:6px;">${docTitle} (${appState.activeYear})</div>
+                        <div style="font-size:11px; font-weight:800; color:#334155; margin-top:4px;">Date &amp; Time: ${printedAt}</div>
+                    </div>
+                    <div style="text-align:right; width:210px;">
+                        ${getStudioEmblemSvg(true)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function triggerA4Print(innerHtml) {
+            const pa = document.getElementById('print-area');
+            pa.innerHTML = innerHtml;
+            pa.classList.remove('hidden');
+            setTimeout(() => {
+                window.print();
+                pa.classList.add('hidden');
+            }, 200);
+        }
+
+        window.printSingleInvoice = function(billId) {
+            const b = appState.bills.find(x => x.id === billId);
+            if (!b) return;
+            triggerA4Print(`
+                ${getPrintHeaderHTML('TAX INVOICE / CASH RECEIPT')}
+                <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:13px;">
+                    <div>
+                        <strong>Bill To:</strong><br>
+                        <span style="font-size:16px; font-weight:900;">${b.customerName}</span><br>
+                        Phone: ${b.phone}<br>
+                        ${b.location ? `<strong>Location / ஊர்:</strong> ${b.location}` : ''}
+                    </div>
+                    <div style="text-align:right;">
+                        <strong>Invoice No:</strong> ${b.id}<br>
+                        <strong>Date &amp; Time:</strong> ${b.createdAt || b.date}<br>
+                        <strong>Department:</strong> ${b.module}
+                    </div>
+                </div>
+                <table style="width:100%; border-collapse:collapse; margin-bottom:20px; font-size:13px;">
+                    <thead>
+                        <tr style="background:#f1f5f9; border-top:2px solid #0f172a; border-bottom:2px solid #0f172a;">
+                            <th style="padding:10px; text-align:left;">Description / Work Details</th>
+                            <th style="padding:10px; text-align:right;">Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom:1px solid #cbd5e1;">
+                            <td style="padding:12px;">${b.itemsDesc}</td>
+                            <td style="padding:12px; text-align:right; font-weight:900;">₹${b.grossTotal || b.total}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="width:280px; margin-left:auto; font-size:14px;">
+                    ${Number(b.discount) > 0 ? `<div style="display:flex; justify-content:space-between; padding:4px 0; color:#b45309;"><span>Discount (தள்ளுபடி):</span><strong>- ₹${b.discount}</strong></div>` : ''}
+                    <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>Net Total:</span><strong>₹${b.total}</strong></div>
+                    <div style="display:flex; justify-content:space-between; padding:4px 0; color:#047857;"><span>Advance / Paid:</span><strong>₹${b.advance}</strong></div>
+                    <div style="display:flex; justify-content:space-between; padding:6px 0; border-top:2px solid #0f172a; font-size:16px;"><span>Balance Due:</span><strong>₹${b.balance}</strong></div>
+                </div>
+                <div style="margin-top:45px; display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                    <div>Customer Signature</div>
+                    <div>For SRIEETHULASIMEDIA (Authorized Signatory)</div>
+                </div>
+            `);
+        };
+
+        window.printSingleQuotation = function(idx) {
+            const q = appState.quotations[idx];
+            if (!q) return;
+            triggerA4Print(`
+                ${getPrintHeaderHTML('QUOTATION & EVENT AGREEMENT COPY')}
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; font-size:13px;">
+                    <div>
+                        <strong>Customer Name:</strong> <span style="font-size:16px; font-weight:900;">${q.name}</span><br>
+                        <strong>Mobile:</strong> ${q.phone}<br>
+                        <strong>Event Date & Venue:</strong> ${q.venue}<br>
+                        <strong>Quotation No:</strong> ${q.id} | <strong>Date &amp; Time:</strong> ${q.createdAt || q.date}
+                    </div>
+                    ${q.photo ? `<img src="${q.photo}" style="width:95px; height:110px; object-fit:cover; border:2px solid #0f172a; border-radius:8px;">` : ''}
+                </div>
+                <div style="border:2px solid #0f172a; border-radius:8px; padding:12px; margin-bottom:16px; font-size:13px;">
+                    <strong>Package & Coverage Scope:</strong>
+                    <p style="margin:6px 0 0 0; line-height:1.5;">${q.details}</p>
+                </div>
+                <div style="font-size:14px; margin-bottom:16px;">
+                    <strong>Total Package Amount: ₹${q.total}</strong> &nbsp;|&nbsp;
+                    <strong>Advance Paid: ₹${q.advance}</strong> &nbsp;|&nbsp;
+                    <strong>Balance Payable: ₹${Math.max(0, q.total - q.advance)}</strong>
+                </div>
+                <div style="background:#fef2f2; border:2px solid #dc2626; padding:12px; border-radius:8px; font-size:12px; line-height:1.6;">
+                    <strong style="color:#b91c1c; font-size:13px;">ஒப்பந்த விதிமுறைகள் (AGREEMENT TERMS & 10% LATE FEE CLAUSE):</strong><br>
+                    1. நிகழ்ச்சி முடிந்த 7 நாட்களுக்குள் மீதித் தொகையை (Balance Amount) முழுமையாகச் செலுத்த வேண்டும்.<br>
+                    2. பணம் செலுத்தத் தாமதமாகும் பட்சத்தில், நிலுவைத் தொகைக்கு <strong>மாதத்திற்கு 10% (10% Per Month Late Payment Interest/Fee)</strong> கூடுதல் கட்டணம் வசூலிக்கப்படும்.<br>
+                    3. முழுத் தொகையும் செலுத்திய பின்னரே இறுதி ஆல்பம் மற்றும் வீடியோ ஹார்ட் டிஸ்க்/பென்டிரைவ் வழங்கப்படும்.
+                </div>
+                <div style="margin-top:45px; display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
+                    <div>Customer Signature (ஒப்பந்ததாரர் கையொப்பம்)</div>
+                    <div>For SRIEETHULASIMEDIA (Authorized Signatory)</div>
+                </div>
+            `);
+        };
+
+        window.printModuleReport = function(modName) {
+            const list = appState.bills.filter(b => b.module === modName);
+            triggerA4Print(`
+                ${getPrintHeaderHTML(modName.toUpperCase() + ' - REGISTER REPORT')}
+                <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                    <thead>
+                        <tr style="background:#f1f5f9; border-bottom:2px solid #0f172a;">
+                            <th style="padding:8px; text-align:left;">Bill ID</th>
+                            <th style="padding:8px; text-align:left;">Date</th>
+                            <th style="padding:8px; text-align:left;">Customer</th>
+                            <th style="padding:8px; text-align:left;">Work</th>
+                            <th style="padding:8px; text-align:right;">Total</th>
+                            <th style="padding:8px; text-align:right;">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map(b => `
+                            <tr style="border-bottom:1px solid #cbd5e1;">
+                                <td style="padding:8px;">${b.id}</td>
+                                <td style="padding:8px;">${b.date}</td>
+                                <td style="padding:8px;">${b.customerName} (${b.phone})</td>
+                                <td style="padding:8px;">${b.itemsDesc}</td>
+                                <td style="padding:8px; text-align:right;">₹${b.total}</td>
+                                <td style="padding:8px; text-align:right;">₹${b.balance}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `);
+        };
+
+        window.printCustomerRecords = function() {
+            triggerA4Print(`
+                ${getPrintHeaderHTML('ALL CUSTOMERS & PENDING BALANCE REPORT')}
+                <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                    <thead>
+                        <tr style="background:#f1f5f9; border-bottom:2px solid #0f172a;">
+                            <th style="padding:8px; text-align:left;">Bill ID</th>
+                            <th style="padding:8px; text-align:left;">Customer</th>
+                            <th style="padding:8px; text-align:left;">Module</th>
+                            <th style="padding:8px; text-align:right;">Total</th>
+                            <th style="padding:8px; text-align:right;">Paid</th>
+                            <th style="padding:8px; text-align:right;">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${appState.bills.map(b => `
+                            <tr style="border-bottom:1px solid #cbd5e1;">
+                                <td style="padding:8px;">${b.id}</td>
+                                <td style="padding:8px;">${b.customerName} (${b.phone})</td>
+                                <td style="padding:8px;">${b.module}</td>
+                                <td style="padding:8px; text-align:right;">₹${b.total}</td>
+                                <td style="padding:8px; text-align:right;">₹${b.advance}</td>
+                                <td style="padding:8px; text-align:right;">₹${b.balance}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `);
+        };
+
+        window.printStockReport = function() {
+            triggerA4Print(`
+                ${getPrintHeaderHTML('STUDIO INVENTORY & STOCK REPORT')}
+                <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                    <thead>
+                        <tr style="background:#f1f5f9; border-bottom:2px solid #0f172a;">
+                            <th style="padding:8px; text-align:left;">Item Name</th>
+                            <th style="padding:8px; text-align:left;">Category</th>
+                            <th style="padding:8px; text-align:right;">Available Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${appState.stock.map(s => `
+                            <tr style="border-bottom:1px solid #cbd5e1;">
+                                <td style="padding:8px;">${s.name}</td>
+                                <td style="padding:8px;">${s.category}</td>
+                                <td style="padding:8px; text-align:right; font-weight:900;">${s.qty} ${s.unit}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `);
+        };
+
+        window.printBalanceSheet = function() {
+            const totalBilled = appState.bills.reduce((s, b) => s + Number(b.total || 0), 0);
+            const totalReceived = appState.bills.reduce((s, b) => s + Number(b.advance || 0), 0);
+            const totalPending = appState.bills.reduce((s, b) => s + Number(b.balance || 0), 0);
+            const totalExpense = appState.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+            const modulesList = ['Studio Work', 'Photo Frame Work', 'Event & Album Work', 'Other Studio B2B Work'];
+            const deptRows = modulesList.map(m => {
+                const mBills = appState.bills.filter(b => b.module === m);
+                const billed = mBills.reduce((s, b) => s + Number(b.total || 0), 0);
+                const paid = mBills.reduce((s, b) => s + Number(b.advance || 0), 0);
+                const due = mBills.reduce((s, b) => s + Number(b.balance || 0), 0);
+                return `<tr style="border-bottom:1px solid #cbd5e1;">
+                    <td style="padding:8px;">${m} (${mBills.length})</td>
+                    <td style="padding:8px; text-align:right;">₹${billed.toLocaleString()}</td>
+                    <td style="padding:8px; text-align:right;">₹${paid.toLocaleString()}</td>
+                    <td style="padding:8px; text-align:right;">₹${due.toLocaleString()}</td>
+                </tr>`;
+            }).join('');
+
+            triggerA4Print(`
+                ${getPrintHeaderHTML('COMPLETE CONSOLIDATED BALANCE SHEET')}
+                <h3 style="margin-bottom:8px; font-size:14px;">1. Department-Wise Income Summary</h3>
+                <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:18px;">
+                    <thead>
+                        <tr style="background:#f1f5f9; border-top:2px solid #0f172a; border-bottom:2px solid #0f172a;">
+                            <th style="padding:8px; text-align:left;">Department</th>
+                            <th style="padding:8px; text-align:right;">Total Billed</th>
+                            <th style="padding:8px; text-align:right;">Cash Received</th>
+                            <th style="padding:8px; text-align:right;">Pending Due</th>
+                        </tr>
+                    </thead>
+                    <tbody>${deptRows}</tbody>
+                </table>
+
+                <h3 style="margin-bottom:8px; font-size:14px;">2. Expense Summary</h3>
+                <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:18px;">
+                    <thead>
+                        <tr style="background:#f1f5f9; border-top:2px solid #0f172a; border-bottom:2px solid #0f172a;">
+                            <th style="padding:8px; text-align:left;">Date & Category</th>
+                            <th style="padding:8px; text-align:left;">Description</th>
+                            <th style="padding:8px; text-align:right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${appState.expenses.map(ex => `<tr style="border-bottom:1px solid #cbd5e1;"><td style="padding:8px;">${ex.date} (${ex.category})</td><td style="padding:8px;">${ex.description}</td><td style="padding:8px; text-align:right;">₹${ex.amount}</td></tr>`).join('')}
+                    </tbody>
+                </table>
+
+                <div style="border:2px solid #0f172a; border-radius:8px; padding:12px; font-size:14px; line-height:1.9; background:#f8fafc;">
+                    <div style="display:flex; justify-content:space-between;"><span>Total Billed Revenue:</span><strong>₹${totalBilled.toLocaleString()}</strong></div>
+                    <div style="display:flex; justify-content:space-between;"><span>Total Cash Received:</span><strong>₹${totalReceived.toLocaleString()}</strong></div>
+                    <div style="display:flex; justify-content:space-between;"><span>Pending Customer Receivables:</span><strong>₹${totalPending.toLocaleString()}</strong></div>
+                    <div style="display:flex; justify-content:space-between; color:#b91c1c;"><span>Total Studio Expenses:</span><strong>- ₹${totalExpense.toLocaleString()}</strong></div>
+                    <div style="display:flex; justify-content:space-between; font-size:18px; border-top:2px solid #0f172a; padding-top:6px; margin-top:4px;"><span>NET CASH IN-HAND (நிகர ரொக்க இருப்பு):</span><strong>₹${(totalReceived - totalExpense).toLocaleString()}</strong></div>
+                </div>
+            `);
+        };
+
+        window.printRateCard = function() {
+            triggerA4Print(`
+                ${getPrintHeaderHTML('OFFICIAL STUDIO RATE CARD')}
+                <h3 style="margin-bottom:6px;">Studio Prints & Frames</h3>
+                <ul style="font-size:13px; line-height:1.8;">
+                    ${appState.rates.studioPrints.concat(appState.rates.photoFrames).map(r => `<li><strong>${r.name}:</strong> ₹${r.rate}</li>`).join('')}
+                </ul>
+            `);
+        };
+
+        window.printQuotationList = function() {
+            if (appState.quotations.length > 0) printSingleQuotation(0);
+        };
+
+        // ==================== CLEAR SAMPLE, DRIVE BACKUP & CLEAN APP DOWNLOAD ====================
+        window.clearSampleData = function() {
+            playShutterSound();
+            showModal('Clear Sample Data (சேம்பிள் டேட்டா நீக்கு)', `
+                <p class="text-sm font-bold text-slate-700 mb-4">பரிசோதனைக்காக இருந்த பழைய சேம்பிள் பில்கள் மற்றும் செலவுகளை நீக்கிவிட்டு, புதிதாக ஸ்டுடியோ கணக்கைத் தொடங்க விரும்புகிறீர்களா?</p>
+                <div class="flex justify-end gap-3">
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-200 font-bold text-sm">Cancel</button>
+                    <button onclick="confirmClearSample()" class="px-5 py-2 rounded-xl bg-rose-600 text-white font-black text-sm">Yes, Clear Sample Data</button>
+                </div>
+            `);
+        };
+
+        window.confirmClearSample = function() {
+            appState.bills = [];
+            appState.quotations = [];
+            appState.expenses = [];
+            saveStateToStorage();
+            closeModal();
+            renderHomeHub();
+            showToast('All Sample Data Cleared! Ready for Live Billing.', 'success');
+        };
+
+        window.exportJSONBackup = async function() {
+            playShutterSound();
+            const filename = `SRIEETHULASIMEDIA_Backup_${appState.activeYear}_${new Date().toISOString().slice(0, 10)}.json`;
+            const jsonStr = JSON.stringify(appState, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+
+            if ('showSaveFilePicker' in window) {
+                try {
+                    const handle = await window.showSaveFilePicker({
+                        suggestedName: filename,
+                        types: [{ description: 'JSON Backup File', accept: { 'application/json': ['.json'] } }]
+                    });
+                    const writable = await handle.createWritable();
+                    await writable.write(blob);
+                    await writable.close();
+                    showToast('Backup Saved to Selected Drive!', 'success');
+                    return;
+                } catch (e) {
+                    if (e.name === 'AbortError') return;
+                }
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+            showToast('Backup JSON Downloaded!', 'success');
+        };
+
+        window.handleRestoreFile = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    appState = Object.assign({}, defaultState, parsed);
+                    saveStateToStorage();
+                    renderStudioBrandHeader();
+                    renderHomeHub();
+                    showToast('Backup Restored Successfully!', 'success');
+                } catch (err) {
+                    showToast('Invalid Backup File!', 'error');
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        window.downloadStandaloneSoftware = async function() {
+            playShutterSound();
+            try {
+                const filename = `SRIEETHULASIMEDIA_Studio_ERP_${appState.activeYear}.html`;
+                const docClone = document.documentElement.cloneNode(true);
+                ['studio-brand-header', 'home-hub-grid', 'module-viewport', 'print-area', 'three-bg-container'].forEach(id => {
+                    const el = docClone.querySelector('#' + id);
+                    if (el) el.innerHTML = '';
+                });
+                const modEl = docClone.querySelector('#module-viewport');
+                if (modEl) modEl.classList.add('hidden');
+                docClone.querySelectorAll('.click-ripple').forEach(el => el.remove());
+
+                const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+
+                if ('showSaveFilePicker' in window) {
+                    try {
+                        const handle = await window.showSaveFilePicker({
+                            suggestedName: filename,
+                            types: [{ description: 'HTML Application File', accept: { 'text/html': ['.html'] } }]
+                        });
+                        const writable = await handle.createWritable();
+                        await writable.write(blob);
+                        await writable.close();
+                        showToast('Complete ERP File Saved to Drive!', 'success');
+                        return;
+                    } catch (e) {
+                        if (e.name === 'AbortError') return;
+                    }
+                }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+                showToast('Complete ERP HTML File Downloaded!', 'success');
+            } catch (err) {
+                showToast('Download Error: ' + err.message, 'error');
+            }
+        };
+
+        // ==================== MODAL & TOAST HELPERS ====================
+        function showModal(title, htmlContent) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = htmlContent;
+            document.getElementById('app-modal').classList.remove('hidden');
+        }
+        window.closeModal = function() {
+            document.getElementById('app-modal').classList.add('hidden');
+        };
+        function showToast(msg, type = 'success') {
+            const t = document.getElementById('toast-notification');
+            t.textContent = msg;
+            t.className = `fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-2xl shadow-2xl font-bold text-white text-sm flex items-center gap-2.5 no-print ${
+                type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600'
+            }`;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 3200);
+        }
+
+        // ==================== 3D BACKGROUND VISUAL ANIMATION ====================
+        function initVisual3DTechnology() {
+            if (typeof THREE === 'undefined') return;
+            const container = document.getElementById('three-bg-container');
+            if (!container) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 26;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.innerHTML = '';
+            container.appendChild(renderer.domElement);
+
+            const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+            scene.add(ambient);
+            const dirLight = new THREE.DirectionalLight(0xf59e0b, 1.2);
+            dirLight.position.set(10, 15, 20);
+            scene.add(dirLight);
+
+            const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.65, roughness: 0.25, wireframe: true });
+            const cyanMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.55, roughness: 0.3, wireframe: true });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.2, wireframe: true });
+
+            const filmReel = new THREE.Group();
+            const reelRing = new THREE.Mesh(new THREE.TorusGeometry(3.5, 0.35, 12, 36), goldMat);
+            const reelHub = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.6, 16), darkMat);
+            reelHub.rotation.x = Math.PI / 2;
+            filmReel.add(reelRing, reelHub);
+            filmReel.position.set(-13, 6, -4);
+            scene.add(filmReel);
+
+            const cameraRig = new THREE.Group();
+            const camBody = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.1, 1.6), darkMat);
+            const lensBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 2.8, 20), cyanMat);
+            lensBarrel.rotation.x = Math.PI / 2;
+            lensBarrel.position.z = 1.9;
+            const opticalFilter = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.12, 10, 24), goldMat);
+            opticalFilter.position.z = 3.4;
+            const tripodLeg1 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4.2, 8), darkMat);
+            tripodLeg1.position.set(-0.9, -2.8, 0);
+            tripodLeg1.rotation.z = -0.25;
+            const tripodLeg2 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4.2, 8), darkMat);
+            tripodLeg2.position.set(0.9, -2.8, 0);
+            tripodLeg2.rotation.z = 0.25;
+            cameraRig.add(camBody, lensBarrel, opticalFilter, tripodLeg1, tripodLeg2);
+            cameraRig.position.set(13, 5, -3);
+            scene.add(cameraRig);
+
+            const drone = new THREE.Group();
+            const droneCore = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.7, 2.2), darkMat);
+            drone.add(droneCore);
+            [[-2, 2], [2, 2], [-2, -2], [2, -2]].forEach(([px, pz]) => {
+                const rotor = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.08, 8, 20), cyanMat);
+                rotor.rotation.x = Math.PI / 2;
+                rotor.position.set(px, 0.4, pz);
+                drone.add(rotor);
+            });
+            drone.position.set(-11, -7, -2);
+            scene.add(drone);
+
+            const gimbal = new THREE.Group();
+            const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.14, 10, 28), goldMat);
+            const gRing2 = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.14, 10, 28), cyanMat);
+            gRing2.rotation.y = Math.PI / 2;
+            gimbal.add(gRing1, gRing2);
+            gimbal.position.set(11, -7, -3);
+            scene.add(gimbal);
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            function animate3D() {
+                requestAnimationFrame(animate3D);
+                filmReel.rotation.z += 0.01;
+                cameraRig.rotation.y += 0.008;
+                opticalFilter.rotation.z -= 0.03;
+                drone.rotation.y += 0.015;
+                drone.position.y = -7 + Math.sin(Date.now() * 0.002) * 0.7;
+                gimbal.rotation.x += 0.012;
+                gimbal.rotation.y += 0.01;
+                renderer.render(scene, camera);
+            }
+            animate3D();
+        }
+
+        // ==================== BOOT APPLICATION ====================
+        function bootStudioApp() {
+            loadStateFromStorage();
+            initAppIconAndManifest();
+            renderStudioBrandHeader();
+            renderHomeHub();
+            updateLiveDateTimeClock();
+            setInterval(updateLiveDateTimeClock, 1000);
+            try {
+                initVisual3DTechnology();
+            } catch (e) {
+                console.warn('3D skipped:', e);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootStudioApp);
+        } else {
+            bootStudioApp();
+        }
+    </script>
+</body>
+</html>
